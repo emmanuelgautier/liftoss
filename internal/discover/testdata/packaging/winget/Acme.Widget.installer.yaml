@@ -1,0 +1,5 @@
+PackageIdentifier: Acme.Widget
+PackageVersion: 1.2.0
+InstallerType: msi
+ManifestType: installer
+ManifestVersion: 1.6.0

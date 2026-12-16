@@ -1,0 +1,9 @@
+{
+  "name": "is-number",
+  "ecosystem": "npm",
+  "repository_url": "https://github.com/jonschlinkert/is-number",
+  "dependent_packages_count": 2612,
+  "dependent_repos_count": 6502,
+  "maintainers_count": null,
+  "latest_release_number": "7.0.0"
+}

@@ -1,0 +1,155 @@
+{
+  "count": 57,
+  "results": [
+    {
+      "name": "v0.10.0",
+      "last_updated": "2026-08-30T09:29:27.758632Z",
+      "tag_last_pushed": "2026-08-30T09:29:27.758632Z",
+      "digest": "sha256:50915f46bb5e7c46eb8dc307e4d2bdaea6b052d84127c4a232a4aebda8edb119"
+    },
+    {
+      "name": "v0.10",
+      "last_updated": "2026-08-30T09:29:25.885966Z",
+      "tag_last_pushed": "2026-08-30T09:29:25.885966Z",
+      "digest": "sha256:50915f46bb5e7c46eb8dc307e4d2bdaea6b052d84127c4a232a4aebda8edb119"
+    },
+    {
+      "name": "v0",
+      "last_updated": "2026-08-30T09:29:24.094136Z",
+      "tag_last_pushed": "2026-08-30T09:29:24.094136Z",
+      "digest": "sha256:50915f46bb5e7c46eb8dc307e4d2bdaea6b052d84127c4a232a4aebda8edb119"
+    },
+    {
+      "name": "latest",
+      "last_updated": "2026-08-30T09:29:22.121994Z",
+      "tag_last_pushed": "2026-08-30T09:29:22.121994Z",
+      "digest": "sha256:50915f46bb5e7c46eb8dc307e4d2bdaea6b052d84127c4a232a4aebda8edb119"
+    },
+    {
+      "name": "v0.9.0",
+      "last_updated": "2026-04-14T22:54:08.860157Z",
+      "tag_last_pushed": "2026-04-14T22:54:08.860157Z",
+      "digest": "sha256:907c3c8c6893bc254c99e65b4e87b1a771c8dcb7b47bee056092414083449902"
+    },
+    {
+      "name": "v0.9",
+      "last_updated": "2026-04-14T22:54:06.974084Z",
+      "tag_last_pushed": "2026-04-14T22:54:06.974084Z",
+      "digest": "sha256:907c3c8c6893bc254c99e65b4e87b1a771c8dcb7b47bee056092414083449902"
+    },
+    {
+      "name": "sha256-b930b65404488c71e8fb35217c7d9d6c75c5596c3184082890c4a3ba20b873cc.sig",
+      "last_updated": "2025-12-07T17:09:17.982575Z",
+      "tag_last_pushed": "2025-12-07T17:09:17.982575Z",
+      "digest": "sha256:a727ef210d333f45c4061fbd27f23a9b7200e6654c005d8c1215877d8046f3a2"
+    },
+    {
+      "name": "v0.8",
+      "last_updated": "2025-12-07T17:08:40.9608Z",
+      "tag_last_pushed": "2025-12-07T17:08:40.9608Z",
+      "digest": "sha256:b930b65404488c71e8fb35217c7d9d6c75c5596c3184082890c4a3ba20b873cc"
+    },
+    {
+      "name": "v0.8.10",
+      "last_updated": "2025-12-07T17:08:34.590384Z",
+      "tag_last_pushed": "2025-12-07T17:08:34.590384Z",
+      "digest": "sha256:b930b65404488c71e8fb35217c7d9d6c75c5596c3184082890c4a3ba20b873cc"
+    },
+    {
+      "name": "sha256-8c7b8a461f6184724c1d1074a29833a498e037f101eee19d1acf143b2dda54fc.sig",
+      "last_updated": "2025-04-06T11:08:45.212053Z",
+      "tag_last_pushed": "2025-04-06T11:08:45.212053Z",
+      "digest": "sha256:195903db7c41fcf7a23037a9563cda4ffba37ba1bc6b0da87007a5053ac00074"
+    },
+    {
+      "name": "v0.8.9",
+      "last_updated": "2025-04-06T11:08:14.793316Z",
+      "tag_last_pushed": "2025-04-06T11:08:14.793316Z",
+      "digest": "sha256:8c7b8a461f6184724c1d1074a29833a498e037f101eee19d1acf143b2dda54fc"
+    },
+    {
+      "name": "sha256-0664515da9ad28c0f556f3d450109a6d6bbf83bf324d77ade9791157124d2920.sig",
+      "last_updated": "2025-02-16T15:23:48.794096Z",
+      "tag_last_pushed": "2025-02-16T15:23:48.794096Z",
+      "digest": "sha256:1a378d08d517161e1fad9b386ec6279c1b582c38e1fc0be2b30310c998432ce2"
+    },
+    {
+      "name": "v0.8.8",
+      "last_updated": "2025-02-16T15:23:31.90652Z",
+      "tag_last_pushed": "2025-02-16T15:23:31.90652Z",
+      "digest": "sha256:0664515da9ad28c0f556f3d450109a6d6bbf83bf324d77ade9791157124d2920"
+    },
+    {
+      "name": "sha256-c25eef2cc16b196a0d7c9417bfda36264d1ad5347fb2bb2be0eba31671dc04e7.sig",
+      "last_updated": "2025-01-18T16:28:51.693679Z",
+      "tag_last_pushed": "2025-01-18T16:28:51.693679Z",
+      "digest": "sha256:ef8f37838e0593726ffdd6ee91762d4a3da060392356cd23ba86923439a49c44"
+    },
+    {
+      "name": "v0.8.7",
+      "last_updated": "2025-01-18T16:28:36.933427Z",
+      "tag_last_pushed": "2025-01-18T16:28:36.933427Z",
+      "digest": "sha256:c25eef2cc16b196a0d7c9417bfda36264d1ad5347fb2bb2be0eba31671dc04e7"
+    },
+    {
+      "name": "sha256-35b2fddb2cf6c1b7eead3c47393923854616ccd2572e33a538e47ce3ea1a4fcf.sig",
+      "last_updated": "2024-12-22T11:46:35.183746Z",
+      "tag_last_pushed": "2024-12-22T11:46:35.183746Z",
+      "digest": "sha256:3cfc5d1676d46c11406b40e4026bc8deb3ee224c0d9d2c636f07157c1fc8654d"
+    },
+    {
+      "name": "v0.8.6",
+      "last_updated": "2024-12-22T11:46:08.331995Z",
+      "tag_last_pushed": "2024-12-22T11:46:08.331995Z",
+      "digest": "sha256:35b2fddb2cf6c1b7eead3c47393923854616ccd2572e33a538e47ce3ea1a4fcf"
+    },
+    {
+      "name": "sha256-06f8821abfa4e993ce80ccce97c47afe03d64e64707b6572358b5d7b0c475e01.sig",
+      "last_updated": "2024-12-15T17:14:10.541875Z",
+      "tag_last_pushed": "2024-12-15T17:14:10.541875Z",
+      "digest": "sha256:56a273ac332ee62607543f0cb0b3b4ce5482e21fb509cea744f69d5c3ab57dff"
+    },
+    {
+      "name": "v0.8.5",
+      "last_updated": "2024-12-15T17:13:56.65732Z",
+      "tag_last_pushed": "2024-12-15T17:13:56.65732Z",
+      "digest": "sha256:06f8821abfa4e993ce80ccce97c47afe03d64e64707b6572358b5d7b0c475e01"
+    },
+    {
+      "name": "sha256-0215d72878b122339024585df75f28dd00a4b9416cc8de4040bdf8ac3a205ce0.sig",
+      "last_updated": "2024-12-01T22:48:30.877289Z",
+      "tag_last_pushed": "2024-12-01T22:48:30.877289Z",
+      "digest": "sha256:401588d4242abefe62d56550dae022743708f4ae3258dedd1ebe6944a5548ddf"
+    },
+    {
+      "name": "v0.8.4",
+      "last_updated": "2024-12-01T22:48:13.602535Z",
+      "tag_last_pushed": "2024-12-01T22:48:13.602535Z",
+      "digest": "sha256:0215d72878b122339024585df75f28dd00a4b9416cc8de4040bdf8ac3a205ce0"
+    },
+    {
+      "name": "sha256-3d0b208da442e084cc3ddf4017c6d8d2296496153f2041d9ace428cd66b69beb.sig",
+      "last_updated": "2024-11-09T18:15:24.987983Z",
+      "tag_last_pushed": "2024-11-09T18:15:24.987983Z",
+      "digest": "sha256:4cfa565ab6ad5e0bd5a11f5dc3aa7d2cb9fed804a11a1d5a65b883635d1abcaf"
+    },
+    {
+      "name": "v0.8.3",
+      "last_updated": "2024-11-09T18:15:10.854689Z",
+      "tag_last_pushed": "2024-11-09T18:15:10.854689Z",
+      "digest": "sha256:3d0b208da442e084cc3ddf4017c6d8d2296496153f2041d9ace428cd66b69beb"
+    },
+    {
+      "name": "sha256-0548afba87f53b0faf5b7ba8a6e2aadd32edb4a82a94e1e223fcbb170066e45e.sig",
+      "last_updated": "2024-10-17T14:16:39.458406Z",
+      "tag_last_pushed": "2024-10-17T14:16:39.458406Z",
+      "digest": "sha256:a8a56f5937afb8c3b0046d71c25b32d8c0738d81b172a75ba74a1f3c5cf6c22f"
+    },
+    {
+      "name": "v0.8.2",
+      "last_updated": "2024-10-17T14:16:24.870108Z",
+      "tag_last_pushed": "2024-10-17T14:16:24.870108Z",
+      "digest": "sha256:0548afba87f53b0faf5b7ba8a6e2aadd32edb4a82a94e1e223fcbb170066e45e"
+    }
+  ]
+}

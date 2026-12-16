@@ -1,0 +1,141 @@
+# Local stack: Postgres 17, a one-shot migration, and the three liftoss
+# processes (api, public, worker) as separate containers from one image,
+# matching the production architecture. The optional `dex` profile adds a
+# local OIDC provider (Dex) and a `demo` workspace owned by its test user.
+#
+#   docker compose --profile dex up --build
+#
+# Then open http://localhost:8080 and sign in with admin@example.com /
+# password. See docs/running-locally.md.
+
+x-liftoss-env: &liftoss-env
+  LIFTOSS_LOG__FORMAT: text
+  LIFTOSS_STORAGE__DSN: postgres://liftoss:liftoss@postgres:5432/liftoss?sslmode=disable
+  # Dev-only master key. Generate your own with `liftoss secrets genkey`.
+  LIFTOSS_SECRETS__MASTER_KEY: ZGV2LW9ubHktbWFzdGVyLWtleS1jaGFuZ2UtbWUhISE=
+  LIFTOSS_AUTH__METHODS: api_key,oidc
+  LIFTOSS_AUTH__OIDC__ISSUER_URL: http://localhost:5556/dex
+  LIFTOSS_AUTH__OIDC__INTERNAL_ISSUER_URL: http://dex:5556/dex
+  # Dex cannot issue tokens for an API audience: its access tokens carry the
+  # client ID. With a production provider, use an API resource identifier.
+  LIFTOSS_AUTH__OIDC__AUDIENCE: liftoss-web
+  LIFTOSS_API__LISTEN_ADDR: 0.0.0.0:8080
+  LIFTOSS_API__BASE_URL: http://localhost:8080
+  LIFTOSS_API__PUBLIC_BASE_URL: http://localhost:8081
+  LIFTOSS_API__DEV_MODE: "true"
+  LIFTOSS_API__OPENAPI_SPEC_PATH: /app/openapi/openapi.yaml
+  LIFTOSS_API__WEB__OIDC_CLIENT_ID: liftoss-web
+  LIFTOSS_PUBLIC__LISTEN_ADDR: 0.0.0.0:8081
+  LIFTOSS_PUBLIC__BASE_URL: http://localhost:8081
+  # Project telemetry (docs/telemetry.md), off unless LIFTOSS_TELEMETRY=true.
+  LIFTOSS_PUBLIC__TELEMETRY__ENABLED: ${LIFTOSS_TELEMETRY:-false}
+  LIFTOSS_WORKER__HEALTH_ADDR: 0.0.0.0:8082
+  # Optional: a GitHub token with no permissions raises the rate limit.
+  LIFTOSS_COLLECTORS__GITHUB__TOKEN: ${GITHUB_TOKEN:-}
+
+x-liftoss: &liftoss
+  build:
+    context: .
+    dockerfile: .docker/Dockerfile-build
+  image: liftoss:local
+  environment: *liftoss-env
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: liftoss
+      POSTGRES_PASSWORD: liftoss
+      POSTGRES_DB: liftoss
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - liftoss-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U liftoss"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    <<: *liftoss
+    command: ["migrate", "up"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *liftoss
+    command: ["serve", "api"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "/app/liftoss", "healthcheck", "api"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  public:
+    <<: *liftoss
+    command: ["serve", "public"]
+    ports:
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD", "/app/liftoss", "healthcheck", "public"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *liftoss
+    command: ["worker"]
+    healthcheck:
+      test: ["CMD", "/app/liftoss", "healthcheck", "worker"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Local OIDC provider (development only): one static user,
+  # admin@example.com / password. See .docker/dex/config.yaml.
+  dex:
+    profiles: [dex]
+    image: ghcr.io/dexidp/dex:v2.46.1
+    command: ["dex", "serve", "/etc/dex/config.yaml"]
+    ports:
+      - "127.0.0.1:5556:5556"
+    volumes:
+      - ./.docker/dex/config.yaml:/etc/dex/config.yaml:ro
+
+  # Creates the `demo` workspace with the Dex test user as owner. Dex's subject
+  # is the base64 of the user ID and the `local` connector.
+  bootstrap:
+    <<: *liftoss
+    profiles: [dex]
+    restart: "no"
+    command:
+      - workspace
+      - create
+      - demo
+      - --name=Demo
+      - --if-not-exists
+      - --owner=CiQwOGE4Njg0Yi1kYjg4LTRiNzMtOTBhOS0zY2QxNjYxZjU0NjYSBWxvY2Fs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  liftoss-pgdata:

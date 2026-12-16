@@ -1,0 +1,26 @@
+[
+  {
+    "name": "github.com/acme/widget",
+    "ecosystem": "go",
+    "repository_url": "https://github.com/acme/widget",
+    "dependent_packages_count": 0,
+    "dependent_repos_count": 0,
+    "maintainers_count": null,
+    "latest_release_number": "v0.10.0",
+    "registry": {
+      "name": "proxy.golang.org"
+    }
+  },
+  {
+    "name": "github.com/ACME/widget",
+    "ecosystem": "go",
+    "repository_url": "https://github.com/ACME/widget",
+    "dependent_packages_count": 0,
+    "dependent_repos_count": 0,
+    "maintainers_count": null,
+    "latest_release_number": "v0.10.0",
+    "registry": {
+      "name": "proxy.golang.org"
+    }
+  }
+]

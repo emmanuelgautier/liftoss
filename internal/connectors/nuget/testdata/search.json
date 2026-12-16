@@ -1,0 +1,67 @@
+{
+  "@context": {
+    "@vocab": "http://schema.nuget.org/schema#",
+    "@base": "https://api.nuget.org/v3/registration5-gz-semver2/"
+  },
+  "totalHits": 1,
+  "data": [
+    {
+      "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/index.json",
+      "@type": "Package",
+      "registration": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/index.json",
+      "id": "Acme.Widget",
+      "version": "2.0.0-beta.1",
+      "description": "Widgets for .NET",
+      "summary": "",
+      "title": "Acme Widget",
+      "iconUrl": "https://api.nuget.org/v3-flatcontainer/acme.widget/2.0.0-beta.1/icon",
+      "licenseUrl": "https://www.nuget.org/packages/Acme.Widget/2.0.0-beta.1/license",
+      "projectUrl": "https://github.com/acme/widget",
+      "tags": [
+        "widget",
+        "acme"
+      ],
+      "authors": [
+        "Acme"
+      ],
+      "owners": [
+        "zed",
+        "acme"
+      ],
+      "totalDownloads": 1234567,
+      "verified": true,
+      "packageTypes": [
+        {
+          "name": "Dependency"
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "downloads": 100,
+          "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/1.0.0.json"
+        },
+        {
+          "version": "1.1.0",
+          "downloads": 200,
+          "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/1.1.0.json"
+        },
+        {
+          "version": "1.2.0",
+          "downloads": 300,
+          "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/1.2.0.json"
+        },
+        {
+          "version": "1.3.0",
+          "downloads": 400,
+          "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/1.3.0.json"
+        },
+        {
+          "version": "2.0.0-beta.1",
+          "downloads": 50,
+          "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/2.0.0-beta.1.json"
+        }
+      ]
+    }
+  ]
+}

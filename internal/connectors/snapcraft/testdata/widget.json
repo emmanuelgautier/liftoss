@@ -1,0 +1,208 @@
+{
+  "name": "widget",
+  "snap-id": "bAhxNQOAnNYAPtWRSEtKqGtJ2H3IM4gp",
+  "channel-map": [
+    {
+      "channel": {
+        "architecture": "amd64",
+        "name": "stable",
+        "released-at": "2026-08-30T09:30:36.138489+00:00",
+        "risk": "stable",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "arm64",
+        "name": "stable",
+        "released-at": "2026-08-30T09:30:01.643606+00:00",
+        "risk": "stable",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "armhf",
+        "name": "stable",
+        "released-at": "2026-08-30T09:30:23.437481+00:00",
+        "risk": "stable",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "i386",
+        "name": "stable",
+        "released-at": "2026-08-30T09:30:12.783053+00:00",
+        "risk": "stable",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "amd64",
+        "name": "candidate",
+        "released-at": "2026-08-30T09:30:36.138489+00:00",
+        "risk": "candidate",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "arm64",
+        "name": "candidate",
+        "released-at": "2026-08-30T09:30:01.643606+00:00",
+        "risk": "candidate",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "armhf",
+        "name": "candidate",
+        "released-at": "2026-08-30T09:30:23.437481+00:00",
+        "risk": "candidate",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "i386",
+        "name": "candidate",
+        "released-at": "2026-08-30T09:30:12.783053+00:00",
+        "risk": "candidate",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "amd64",
+        "name": "beta",
+        "released-at": "2026-08-30T09:30:36.138489+00:00",
+        "risk": "beta",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "arm64",
+        "name": "beta",
+        "released-at": "2026-08-30T09:30:01.643606+00:00",
+        "risk": "beta",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "armhf",
+        "name": "beta",
+        "released-at": "2026-08-30T09:30:23.437481+00:00",
+        "risk": "beta",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "i386",
+        "name": "beta",
+        "released-at": "2026-08-30T09:30:12.783053+00:00",
+        "risk": "beta",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "amd64",
+        "name": "edge",
+        "released-at": "2026-08-30T09:30:36.138489+00:00",
+        "risk": "edge",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "arm64",
+        "name": "edge",
+        "released-at": "2026-08-30T09:30:01.643606+00:00",
+        "risk": "edge",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "armhf",
+        "name": "edge",
+        "released-at": "2026-08-30T09:30:23.437481+00:00",
+        "risk": "edge",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    },
+    {
+      "channel": {
+        "architecture": "i386",
+        "name": "edge",
+        "released-at": "2026-08-30T09:30:12.783053+00:00",
+        "risk": "edge",
+        "track": "latest"
+      },
+      "version": "0.10.0",
+      "revision": null
+    }
+  ],
+  "snap": {
+    "title": "Widget",
+    "summary": "Widget: An API Security Vulnerability Scanner",
+    "license": "MIT",
+    "publisher": {
+      "username": "acme",
+      "display-name": "Acme",
+      "validation": "unproven"
+    },
+    "website": "https://acme.example/widget/",
+    "store-url": "https://snapcraft.io/widget",
+    "media": [
+      {
+        "type": "icon",
+        "url": "https://dashboard.snapcraft.io/site_media/appmedia/2024/01/icon.png",
+        "width": 256,
+        "height": 256
+      }
+    ],
+    "categories": [
+      {
+        "name": "security",
+        "featured": false
+      }
+    ]
+  }
+}

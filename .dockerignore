@@ -1,0 +1,9 @@
+.git
+web/node_modules
+web/dist/assets
+web/dist/index.html
+dist
+*.out
+coverage.html
+config.yaml
+.env

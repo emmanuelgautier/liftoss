@@ -1,0 +1,3 @@
+{"qualifiedName":"acme/widget","displayName":"Widget","description":"Widgets for agents","remote":true,"deploymentUrl":"https://widget.run.tools","security":null,
+ "tools":[{"name":"search_widgets","description":"Search the widget catalog by text.","inputSchema":{"type":"object","properties":{"q":{"type":"string","description":"text"}}},"annotations":{"readOnlyHint":true}},
+          {"name":"run","inputSchema":{"type":"object"}}]}

@@ -1,0 +1,1817 @@
+openapi: 3.1.0
+info:
+  title: liftoss API
+  version: 0.1.0
+  summary: Internal, authenticated REST API of `liftoss serve api`.
+  description: |
+    Every endpoint needs a bearer token: an OIDC access token from the
+    configured provider, or a liftoss API key (`lft_…`).
+
+    Workspace-scoped endpoints act in one workspace. An API key is bound to
+    its workspace. An OIDC user who belongs to several workspaces picks one
+    with the `X-Liftoss-Workspace` header (slug or ID); the header only
+    chooses among the caller's own memberships.
+
+    API key scopes: `read` (GET endpoints, acts as viewer), `write` (also
+    mutations, acts as maintainer), `mcp` (the MCP server only).
+  license:
+    name: AGPL-3.0-only
+    identifier: AGPL-3.0-only
+servers:
+  - url: /
+security:
+  - bearer: []
+tags:
+  - name: identity
+  - name: workspace
+  - name: projects
+  - name: distributions
+  - name: metrics
+  - name: events
+  - name: findings
+  - name: telemetry
+paths:
+  /api/v1/me:
+    get:
+      tags: [identity]
+      operationId: getMe
+      summary: The caller and the workspaces they can act in
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/v1/workspace:
+    get:
+      tags: [workspace]
+      operationId: getWorkspace
+      summary: The current workspace and the caller's role in it
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WorkspaceContext" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/members:
+    get:
+      tags: [workspace]
+      operationId: listMembers
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Member" } }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [workspace]
+      operationId: upsertMember
+      summary: Add a member or change their role (owner)
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [issuer, subject, role]
+              properties:
+                issuer: { type: string }
+                subject: { type: string }
+                role: { $ref: "#/components/schemas/Role" }
+                display_name: { type: string }
+      responses:
+        "204": { description: Saved }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [workspace]
+      operationId: removeMember
+      summary: Remove a member (owner; the last owner cannot be removed)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: issuer, in: query, required: true, schema: { type: string } }
+        - { name: subject, in: query, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Removed }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/invitations:
+    get:
+      tags: [workspace]
+      operationId: listInvitations
+      summary: The workspace's invitations (owner)
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Invitation" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [workspace]
+      operationId: createInvitation
+      summary: Invite someone (owner, signed-in members only)
+      description: >
+        Returns the invitation link once. The token is stored hashed and cannot
+        be shown again. The invitee opens the link, signs in, and is added with
+        the invited role. `email_hint` is a note for the inviter and is never
+        used to match the invitee. Invitations expire after 7 days.
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role: { $ref: "#/components/schemas/Role" }
+                email_hint: { type: string, maxLength: 320 }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invitation, token, url]
+                properties:
+                  invitation: { $ref: "#/components/schemas/Invitation" }
+                  token: { type: string }
+                  url: { type: string }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/invitations/{id}:
+    delete:
+      tags: [workspace]
+      operationId: revokeInvitation
+      summary: Cancel a pending invitation (owner)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: Revoked }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/invitations/accept:
+    post:
+      tags: [identity]
+      operationId: acceptInvitation
+      summary: Join a workspace with an invitation token
+      description: >
+        The caller must be signed in (OIDC); they need no membership yet. Single
+        use. An existing member keeps their role when it is higher than the
+        invited one. 410 when the invitation is invalid, expired or used.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        "200":
+          description: Joined
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workspace, role]
+                properties:
+                  workspace: { $ref: "#/components/schemas/Workspace" }
+                  role: { $ref: "#/components/schemas/Role" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/audit-log:
+    get:
+      tags: [workspace]
+      operationId: listAuditLog
+      summary: The workspace's audit log, newest first (owner)
+      description: >
+        Every write is recorded with its actor. Secrets are never stored in it.
+        Page with `next_cursor`.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: actor, in: query, schema: { type: string } }
+        - name: action
+          in: query
+          description: An action (`project.create`) or, with a trailing dot, a family (`project.`).
+          schema: { type: string }
+        - { name: target, in: query, description: A target ID, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, next_cursor]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/AuditEntry" } }
+                  next_cursor: { type: [string, "null"] }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/api-keys:
+    get:
+      tags: [workspace]
+      operationId: listAPIKeys
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/APIKey" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [workspace]
+      operationId: createAPIKey
+      summary: Create an API key (maintainer). The key is returned once.
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, scopes]
+              properties:
+                name: { type: string, maxLength: 200, description: "Defaults to the kind and the date" }
+                scopes:
+                  type: array
+                  minItems: 1
+                  items: { type: string, enum: [read, write, mcp] }
+                expires_in_days: { type: integer, minimum: 1, maximum: 3650 }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [api_key, key]
+                properties:
+                  api_key: { $ref: "#/components/schemas/APIKey" }
+                  key: { type: string, description: "The full key. Shown once, never stored." }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/api-keys/{id}:
+    delete:
+      tags: [workspace]
+      operationId: revokeAPIKey
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: Revoked }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/credentials:
+    get:
+      tags: [workspace]
+      operationId: listCredentials
+      summary: Credential metadata (owner). Secrets are never returned.
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Credential" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [workspace]
+      operationId: createCredential
+      summary: Store a read-only credential (owner), encrypted at rest
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, secret]
+              properties:
+                kind: { type: string, enum: [github_token, snapcraft_login] }
+                name: { type: string, maxLength: 200, description: "Defaults to the kind and the date" }
+                secret: { type: string, writeOnly: true, minLength: 1, maxLength: 16384, description: "github_token: a fine-grained token; snapcraft_login: the output of `snapcraft export-login --acls package_metrics`" }
+                expires_at: { type: string, format: date-time }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Credential" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/credentials/{id}:
+    delete:
+      tags: [workspace]
+      operationId: deleteCredential
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/notification-channels:
+    get:
+      tags: [workspace]
+      operationId: listNotificationChannels
+      summary: Notification channels (owner). The target URL is a secret and is never returned.
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, allowed_hosts, events, kinds, email_enabled]
+                properties:
+                  email_enabled: { type: boolean, description: "The operator configured notifications.smtp, so email channels can be added" }
+                  items: { type: array, items: { $ref: "#/components/schemas/NotificationChannel" } }
+                  allowed_hosts: { type: array, items: { type: string }, description: "notifications.allowed_hosts: the hosts a channel may send to" }
+                  events: { type: array, items: { type: string }, description: "Subscribable event types" }
+                  kinds: { type: array, items: { type: string } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [workspace]
+      operationId: createNotificationChannel
+      summary: Add a channel (owner). Its URL or address is encrypted at rest; an HTTP host must be allowed by the operator.
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, name, events]
+              properties:
+                kind: { type: string, enum: [webhook, slack, discord, matrix, email] }
+                name: { type: string, maxLength: 200 }
+                url: { type: string, format: uri, writeOnly: true, description: "https URL: a Slack or Discord webhook URL, your receiver, or a Matrix homeserver's base URL. Not used by email." }
+                secret: { type: string, writeOnly: true, maxLength: 500, description: "Webhook: optional, signs the body (X-Liftoss-Signature: sha256=HMAC). Matrix: the access token (required)." }
+                room: { type: string, description: "Matrix only: the room ID (!abc:example.org)" }
+                to: { type: string, writeOnly: true, description: "Email only: the recipient" }
+                projects: { type: array, items: { type: string }, description: "Project slugs the channel follows (default: all projects)" }
+                events: { type: array, minItems: 1, items: { type: string, enum: [security.alert, milestone.crossed, release.detected, listing.removed, collection.failing, digest.weekly, digest.monthly, collection.completed, finding.opened, finding.resolved] } }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NotificationChannel" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/notification-channels/{id}:
+    patch:
+      tags: [workspace]
+      operationId: updateNotificationChannel
+      summary: Enable, disable or change the events of a channel (owner)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enabled: { type: boolean }
+                projects: { type: array, items: { type: string }, description: "Project slugs; empty means every project" }
+                events: { type: array, minItems: 1, items: { type: string, enum: [security.alert, milestone.crossed, release.detected, listing.removed, collection.failing, digest.weekly, digest.monthly, collection.completed, finding.opened, finding.resolved] } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NotificationChannel" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [workspace]
+      operationId: deleteNotificationChannel
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/notification-channels/{id}/test:
+    post:
+      tags: [workspace]
+      operationId: testNotificationChannel
+      summary: Queue a test message (owner). The worker sends it; the outcome shows as the channel's last status.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "202": { description: Queued }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/discover:
+    post:
+      tags: [distributions]
+      operationId: discover
+      summary: Detect the distributions of a GitHub repository
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [repo_url]
+              properties:
+                repo_url: { type: string, examples: ["https://github.com/acme/widget"] }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DiscoveryResult" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects:
+    get:
+      tags: [projects]
+      operationId: listProjects
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Project" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [projects]
+      operationId: createProject
+      summary: Create a project from a GitHub repository (maintainer)
+      parameters: [{ $ref: "#/components/parameters/Workspace" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [repo_url]
+              properties:
+                repo_url: { type: string }
+                slug: { type: string, description: "Defaults to the repository name" }
+                name: { type: string }
+                description: { type: string }
+                distributions:
+                  type: array
+                  description: Distributions to add right away (e.g. the accepted discovery candidates)
+                  items: { $ref: "#/components/schemas/DistributionInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+    get:
+      tags: [projects]
+      operationId: getProject
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        default: { $ref: "#/components/responses/Error" }
+    patch:
+      tags: [projects]
+      operationId: updateProject
+      summary: Update a project (visibility and telemetry need owner)
+      description: >
+        Turning telemetry on needs public.telemetry.enabled on the instance; the first time, it gives
+        the project a random public telemetry_id.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                description: { type: string }
+                visibility: { type: string, enum: [private, public] }
+                telemetry_enabled: { type: boolean }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [projects]
+      operationId: deleteProject
+      summary: Delete a project and its history (owner)
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/verification:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+    get:
+      tags: [projects]
+      operationId: getVerification
+      summary: How to prove ownership (owner)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Verification" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [projects]
+      operationId: verifyProject
+      summary: Check ownership now (owner)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method]
+              properties:
+                method: { type: string, enum: [repo_file, dns_txt] }
+                domain: { type: string, description: "Required for dns_txt" }
+      responses:
+        "200":
+          description: Verified, or the reason it was not
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/VerificationResult" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/collect:
+    post:
+      tags: [projects]
+      operationId: collectProject
+      summary: Ask the worker to collect every distribution now (maintainer)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "202": { description: Queued }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/discover:
+    get:
+      tags: [distributions]
+      operationId: discoverProject
+      summary: Detect distributions in the project's repository
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DiscoveryResult" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/distributions:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+    get:
+      tags: [distributions]
+      operationId: listDistributions
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Distribution" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [distributions]
+      operationId: createDistribution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DistributionInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Distribution" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/distributions/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    patch:
+      tags: [distributions]
+      operationId: updateDistribution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enabled: { type: boolean }
+                credential_id:
+                  type: [string, "null"]
+                  format: uuid
+                  description: Owner only. null detaches the credential.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Distribution" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [distributions]
+      operationId: deleteDistribution
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/overview:
+    get:
+      tags: [metrics]
+      operationId: getOverview
+      summary: Cross-registry totals and one card per distribution
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Overview" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/series:
+    get:
+      tags: [metrics]
+      operationId: getSeries
+      summary: Daily values of a metric, per distribution
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - name: metric
+          in: query
+          schema: { type: string, default: downloads, enum: [downloads, stars_delta, views, unique_visitors, clones, unique_cloners, active_installs] }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Series" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/export:
+    get:
+      tags: [metrics]
+      operationId: exportProject
+      summary: Download the daily values as CSV or JSON
+      description: >
+        One row per day, metric and distribution, with the data quality of each
+        value. Days without data have no row: nothing is filled in. The response
+        is streamed. Without `metric`, every metric is exported.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - { name: format, in: query, schema: { type: string, enum: [csv, json], default: csv } }
+        - name: metric
+          in: query
+          description: Repeat to export several metrics.
+          schema: { type: array, items: { type: string, enum: [downloads, stars_delta, active_installs, views, unique_visitors, clones, unique_cloners] } }
+          style: form
+          explode: true
+        - { name: from, in: query, description: "Defaults to 90 days before `to`.", schema: { type: string, format: date } }
+        - { name: to, in: query, description: Defaults to yesterday., schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: OK
+          content:
+            text/csv:
+              schema: { type: string, description: "Header day,metric,registry,identifier,value,quality" }
+            application/json:
+              schema: { $ref: "#/components/schemas/Export" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/breakdowns:
+    get:
+      tags: [metrics]
+      operationId: getBreakdowns
+      summary: A daily metric split by country, version, operating system or channel
+      description: >
+        Owner-only data from the Snap Store's publisher metrics (see the
+        Snapcraft connector): present only for a verified project with a
+        Snapcraft login. The parts of a day add up to the day's value; the
+        smaller ones are summed under `(other)`. A day without a value has no
+        point.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - { name: metric, in: query, schema: { type: string, enum: [active_installs], default: active_installs } }
+        - { name: dimension, in: query, required: true, schema: { type: string, enum: [country, version, os, channel] } }
+        - { name: from, in: query, description: "Defaults to 30 days before `to`.", schema: { type: string, format: date } }
+        - { name: to, in: query, description: Defaults to yesterday., schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Breakdowns" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/propagation:
+    get:
+      tags: [metrics]
+      operationId: getPropagation
+      summary: Latest version per channel compared with the latest GitHub release
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Propagation" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/coverage:
+    get:
+      tags: [metrics]
+      operationId: getCoverage
+      summary: Distribution gap analysis (channels the project is probably missing)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Coverage" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/milestones:
+    get:
+      tags: [metrics]
+      operationId: getMilestones
+      summary: Round-number thresholds reached by installs and stars, and the best week
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Milestones" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/adoption:
+    get:
+      tags: [metrics]
+      operationId: getAdoption
+      summary: Adoption index, relative to the project's own history
+      description: |
+        100 means "as usual". Each channel with daily downloads is compared with the median of its own
+        rolling 30-day totals over the previous 12 months; the channels are averaged with their share of
+        the recent downloads as weight. Channels without 90 days of history are listed in `left_out`.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Adoption" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/activity:
+    get:
+      tags: [metrics]
+      operationId: listProjectActivity
+      summary: Milestones crossed and security alerts raised, newest first
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/ProjectEvent" } }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/listings:
+    get:
+      tags: [metrics]
+      operationId: getListings
+      summary: Latest normalized listing of each distribution
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/ListingItem" } }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/listings/kit:
+    get:
+      tags: [metrics]
+      operationId: getListingKit
+      summary: Ready-to-paste listing snippets and the checklist of fields set on registry websites
+      description: >
+        Rendered from the reference listing (the listing section of .liftoss.yaml, or the GitHub
+        repository). liftoss never writes to a registry: snippets are text for the maintainer's files.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ListingKit" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/reach:
+    get:
+      tags: [metrics]
+      operationId: getReach
+      summary: Checklist of what to do next to make the project easier to find and adopt
+      description: >
+        Open lint findings, distribution gaps and the fields set by hand on registry
+        pages, ranked by impact and effort. Impact and effort are editorial labels, not
+        measurements, and the counts are plain counts of the items: there is no score.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Reach" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/reach/items:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+    put:
+      tags: [metrics]
+      operationId: putReachItem
+      summary: Tick off a checklist item or declare it not applicable (maintainer)
+      description: >
+        An item checked automatically cannot be ticked, only declared not applicable.
+        A finding-backed item is dismissed through its finding. Where liftoss can see
+        the field itself, its check wins over a hand-made decision.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key, status]
+              properties:
+                key: { type: string }
+                status: { type: string, enum: [done, dismissed] }
+                note: { type: string, maxLength: 500 }
+      responses:
+        "204": { description: Recorded }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [metrics]
+      operationId: deleteReachItem
+      summary: Reopen a checklist item (maintainer)
+      parameters:
+        - { name: key, in: query, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Reopened }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/findings:
+    get:
+      tags: [findings]
+      operationId: listFindings
+      summary: Lint and security findings (written by the lint and security checks)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - { name: category, in: query, schema: { type: string, enum: [lint, security] } }
+        - { name: status, in: query, schema: { type: string, enum: [open, resolved, dismissed] } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Finding" } }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/findings/{id}:
+    patch:
+      tags: [findings]
+      operationId: updateFinding
+      summary: Dismiss or reopen a finding (maintainer)
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [open, dismissed] }
+      responses:
+        "204": { description: Updated }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/events:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+    get:
+      tags: [events]
+      operationId: listEvents
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/Event" } }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [events]
+      operationId: createAnnotation
+      summary: Add a manual annotation (maintainer)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [occurred_at, title]
+              properties:
+                occurred_at: { type: string, format: date-time }
+                title: { type: string, minLength: 1, maxLength: 300 }
+                url: { type: string }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Event" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/events/{id}:
+    delete:
+      tags: [events]
+      operationId: deleteAnnotation
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/telemetry:
+    get:
+      tags: [telemetry]
+      operationId: getTelemetry
+      summary: Telemetry settings, snippets and daily counters (README views, docs page views, downloads)
+      description: >
+        Counters are daily aggregates written by serve public. Breakdown values with fewer than
+        min_breakdown_count hits on a day are merged into "other". Days without any counter are absent.
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+        - { name: from, in: query, schema: { type: string, format: date }, description: "Default: 29 days before to" }
+        - { name: to, in: query, schema: { type: string, format: date }, description: "Default: today (UTC)" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Telemetry" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/telemetry/rotate:
+    post:
+      tags: [telemetry]
+      operationId: rotateTelemetryID
+      summary: Replace the public telemetry ID (owner); URLs with the old ID stop counting and redirecting
+      parameters:
+        - { $ref: "#/components/parameters/Workspace" }
+        - { $ref: "#/components/parameters/Project" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /api/v1/projects/{project}/telemetry/links/{name}:
+    parameters:
+      - { $ref: "#/components/parameters/Workspace" }
+      - { $ref: "#/components/parameters/Project" }
+      - { name: name, in: path, required: true, schema: { type: string, pattern: "^[a-z0-9][a-z0-9._-]{0,63}$" } }
+    put:
+      tags: [telemetry]
+      operationId: putTelemetryLink
+      summary: Create or replace a named download link /r/<id>/<name> (owner)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [target_url]
+              properties:
+                target_url: { type: string, format: uri, description: "https URL without credentials" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TelemetryLink" }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [telemetry]
+      operationId: deleteTelemetryLink
+      summary: Delete a named download link (owner)
+      responses:
+        "204": { description: Deleted }
+        default: { $ref: "#/components/responses/Error" }
+
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: OIDC access token or liftoss API key (lft_…)
+
+  parameters:
+    Workspace:
+      name: X-Liftoss-Workspace
+      in: header
+      required: false
+      description: Workspace slug or ID. Needed when an OIDC user belongs to several workspaces.
+      schema: { type: string }
+    Project:
+      name: project
+      in: path
+      required: true
+      description: Project slug
+      schema: { type: string }
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          description: Stable machine-readable code
+          examples: [unauthenticated, forbidden, not_found, conflict, invalid_request, workspace_required, rate_limited]
+        message: { type: string }
+
+    Role:
+      type: string
+      enum: [viewer, maintainer, owner]
+
+    Workspace:
+      type: object
+      required: [id, slug, name, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+        status: { type: string, enum: [active, suspended] }
+        created_at: { type: string, format: date-time }
+
+    Membership:
+      type: object
+      required: [workspace, role]
+      properties:
+        workspace: { $ref: "#/components/schemas/Workspace" }
+        role: { $ref: "#/components/schemas/Role" }
+
+    Me:
+      type: object
+      required: [method, issuer, subject, name, memberships]
+      properties:
+        method: { type: string, enum: [oidc, api_key] }
+        issuer: { type: string }
+        subject: { type: string }
+        name: { type: string }
+        memberships: { type: array, items: { $ref: "#/components/schemas/Membership" } }
+
+    WorkspaceContext:
+      type: object
+      required: [workspace, role, public_base_url]
+      properties:
+        workspace: { $ref: "#/components/schemas/Workspace" }
+        role: { $ref: "#/components/schemas/Role" }
+        public_base_url: { type: string, description: "Base URL of serve public, for badge snippets" }
+
+    Member:
+      type: object
+      required: [issuer, subject, role, display_name, created_at]
+      properties:
+        issuer: { type: string }
+        subject: { type: string }
+        role: { $ref: "#/components/schemas/Role" }
+        display_name: { type: string }
+        created_at: { type: string, format: date-time }
+
+    Breakdowns:
+      type: object
+      required: [metric, dimension, from, to, series]
+      properties:
+        metric: { type: string }
+        dimension: { type: string, enum: [country, version, os, channel] }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        series:
+          type: array
+          items:
+            type: object
+            required: [distribution_id, registry, identifier, key, points]
+            properties:
+              distribution_id: { type: string, format: uuid }
+              registry: { type: string }
+              identifier: { type: string }
+              key: { type: string }
+              points:
+                type: array
+                items:
+                  type: object
+                  required: [day, value, quality]
+                  properties:
+                    day: { type: string, format: date }
+                    value: { type: integer, format: int64 }
+                    quality: { type: string, enum: [complete, partial, estimated, unavailable] }
+
+    Export:
+      type: object
+      required: [project, from, to, rows]
+      properties:
+        project: { type: string }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        rows:
+          type: array
+          items:
+            type: object
+            required: [day, metric, registry, identifier, value, quality]
+            properties:
+              day: { type: string, format: date }
+              metric: { type: string }
+              registry: { type: string }
+              identifier: { type: string }
+              value: { type: integer, format: int64 }
+              quality: { type: string, enum: [complete, partial, estimated, unavailable] }
+
+    Invitation:
+      type: object
+      required: [id, role, email_hint, created_by, created_at, expires_at, accepted_at, accepted_by, revoked_at, status]
+      properties:
+        id: { type: string, format: uuid }
+        role: { $ref: "#/components/schemas/Role" }
+        email_hint: { type: string }
+        created_by: { type: string }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        accepted_at: { type: [string, "null"], format: date-time }
+        accepted_by: { type: string }
+        revoked_at: { type: [string, "null"], format: date-time }
+        status: { type: string, enum: [pending, accepted, revoked, expired] }
+
+    AuditEntry:
+      type: object
+      required: [id, actor, action, target_type, target_id, metadata, created_at]
+      properties:
+        id: { type: integer, format: int64 }
+        actor: { type: string, description: "oidc:<issuer>|<subject>, apikey:<id> or system:worker" }
+        action: { type: string }
+        target_type: { type: string }
+        target_id: { type: string }
+        metadata: { type: object, additionalProperties: true }
+        created_at: { type: string, format: date-time }
+
+    APIKey:
+      type: object
+      required: [id, name, prefix, scopes, created_by, created_at, expires_at, last_used_at, revoked_at]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        prefix: { type: string, description: "First characters of the key, to tell keys apart" }
+        scopes: { type: array, items: { type: string } }
+        created_by: { type: string }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: [string, "null"], format: date-time }
+        last_used_at: { type: [string, "null"], format: date-time }
+        revoked_at: { type: [string, "null"], format: date-time }
+
+    Credential:
+      type: object
+      required: [id, kind, name, scopes, created_by, created_at, expires_at, last_used_at]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string }
+        name: { type: string }
+        scopes: { type: array, items: { type: string } }
+        created_by: { type: string }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: [string, "null"], format: date-time }
+        last_used_at: { type: [string, "null"], format: date-time }
+
+    NotificationChannel:
+      type: object
+      required: [id, kind, name, host, events, projects, enabled, created_by, created_at, last_attempt_at, last_status]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [webhook, slack, discord, matrix, email] }
+        name: { type: string }
+        host: { type: string, description: "Host the channel sends to (the rest of the URL is secret)" }
+        events: { type: array, items: { type: string } }
+        projects: { type: array, items: { type: string, format: uuid }, description: "Projects the channel follows (empty: all)" }
+        enabled: { type: boolean }
+        created_by: { type: string }
+        created_at: { type: string, format: date-time }
+        last_attempt_at: { type: [string, "null"], format: date-time }
+        last_status: { type: string, description: "ok, or a short reason (HTTP 404, host not allowed…)" }
+
+    ProjectEvent:
+      type: object
+      required: [id, key, kind, title, detail, occurred_at, announced]
+      properties:
+        id: { type: integer, format: int64 }
+        key: { type: string }
+        kind: { type: string, enum: [milestone, security_alert] }
+        title: { type: string }
+        detail: { type: object, additionalProperties: true }
+        occurred_at: { type: string, format: date-time }
+        announced: { type: boolean }
+
+    Registry:
+      type: string
+      enum: [github, npm, pypi, crates, dockerhub, ghcr, go, homebrew, snapcraft, chocolatey, nuget, winget, scoop, mcp, githubmcp, smithery]
+
+    Project:
+      type: object
+      required: [id, slug, name, description, repo_url, repo_owner, repo_name, visibility, verification_method,
+        verification_domain, ownership_verified_at, telemetry_enabled, telemetry_id, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        repo_url: { type: string }
+        repo_owner: { type: string }
+        repo_name: { type: string }
+        visibility: { type: string, enum: [private, public] }
+        verification_method: { type: [string, "null"], enum: [repo_file, dns_txt, null] }
+        verification_domain: { type: [string, "null"] }
+        ownership_verified_at: { type: [string, "null"], format: date-time }
+        telemetry_enabled: { type: boolean }
+        telemetry_id: { type: [string, "null"], description: "Public ID in telemetry URLs; null until telemetry is first turned on" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    DistributionInput:
+      type: object
+      required: [registry, identifier]
+      properties:
+        registry: { $ref: "#/components/schemas/Registry" }
+        identifier: { type: string, description: "Package name, image (namespace/name) or module path" }
+        discovered_from: { type: string }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        enabled: { type: boolean, default: true }
+
+    Distribution:
+      type: object
+      required: [id, project_id, registry, identifier, discovered_from, confidence, enabled, credential_id,
+        next_collect_at, last_collected_at, last_error, backfilled_at, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        project_id: { type: string, format: uuid }
+        registry: { $ref: "#/components/schemas/Registry" }
+        identifier: { type: string }
+        discovered_from: { type: string }
+        confidence: { type: number }
+        enabled: { type: boolean }
+        credential_id: { type: [string, "null"], format: uuid }
+        next_collect_at: { type: string, format: date-time }
+        last_collected_at: { type: [string, "null"], format: date-time }
+        last_error: { type: string }
+        backfilled_at: { type: [string, "null"], format: date-time }
+        created_at: { type: string, format: date-time }
+
+    Candidate:
+      type: object
+      required: [registry, identifier, confidence, source, supported, reason]
+      properties:
+        registry: { type: string, description: "May name a registry liftoss has no connector for yet (supported=false)" }
+        identifier: { type: string }
+        confidence: { type: number }
+        source: { type: string, description: "File the candidate was found in" }
+        supported: { type: boolean }
+        reason: { type: string }
+        already_added: { type: boolean }
+
+    DiscoveryResult:
+      type: object
+      required: [repo_url, default_branch, candidates, files_checked, warnings]
+      properties:
+        repo_url: { type: string }
+        default_branch: { type: string }
+        candidates: { type: array, items: { $ref: "#/components/schemas/Candidate" } }
+        files_checked: { type: array, items: { type: string } }
+        warnings: { type: array, items: { type: string } }
+
+    Verification:
+      type: object
+      required: [verified, verified_at, method, token, repo_file, dns_record]
+      properties:
+        verified: { type: boolean }
+        verified_at: { type: [string, "null"], format: date-time }
+        method: { type: [string, "null"] }
+        token: { type: string }
+        repo_file:
+          type: object
+          required: [path, snippet]
+          properties:
+            path: { type: string }
+            snippet: { type: string }
+        dns_record:
+          type: object
+          required: [name, type, value]
+          properties:
+            name: { type: string, description: "Prefix the domain with this label" }
+            type: { type: string }
+            value: { type: string }
+
+    VerificationResult:
+      type: object
+      required: [verified, message, project]
+      properties:
+        verified: { type: boolean }
+        message: { type: string }
+        project: { $ref: "#/components/schemas/Project" }
+
+    Quality:
+      type: string
+      enum: [complete, partial, estimated, unavailable]
+
+    MetricValue:
+      type: object
+      required: [metric, label, value, quality, as_of, source, note]
+      properties:
+        metric: { type: string }
+        label: { type: string }
+        value: { type: [integer, "null"], format: int64, description: "null when unavailable" }
+        quality: { $ref: "#/components/schemas/Quality" }
+        as_of: { type: [string, "null"], format: date-time }
+        source: { type: string, enum: [registry, ecosystems, derived] }
+        note: { type: string, description: "Plain-language caveat, e.g. 'since 2025-11-07'" }
+
+    DistributionCard:
+      type: object
+      required: [distribution, url, metrics, latest_version, latest_version_at, attribution, notes]
+      properties:
+        distribution: { $ref: "#/components/schemas/Distribution" }
+        url: { type: string, description: "Public page of the package on its registry" }
+        metrics: { type: array, items: { $ref: "#/components/schemas/MetricValue" } }
+        latest_version: { type: string }
+        latest_version_at: { type: [string, "null"], format: date-time }
+        attribution: { type: array, items: { type: string }, description: "Data sources needing attribution, e.g. ecosyste.ms" }
+        notes: { type: array, items: { type: string }, description: "Caveats from the last collection" }
+
+    Overview:
+      type: object
+      required: [project, totals, cards, registries, attribution]
+      properties:
+        project: { $ref: "#/components/schemas/Project" }
+        totals: { type: array, items: { $ref: "#/components/schemas/MetricValue" } }
+        cards: { type: array, items: { $ref: "#/components/schemas/DistributionCard" } }
+        registries: { type: integer, description: "Number of channels with data" }
+        attribution: { type: array, items: { type: string } }
+
+    SeriesPoint:
+      type: object
+      required: [day, value, quality]
+      properties:
+        day: { type: string, format: date }
+        value: { type: integer, format: int64 }
+        quality: { $ref: "#/components/schemas/Quality" }
+
+    Series:
+      type: object
+      required: [metric, from, to, series]
+      properties:
+        metric: { type: string }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        series:
+          type: array
+          items:
+            type: object
+            required: [distribution_id, registry, identifier, points]
+            properties:
+              distribution_id: { type: string, format: uuid }
+              registry: { $ref: "#/components/schemas/Registry" }
+              identifier: { type: string }
+              points: { type: array, items: { $ref: "#/components/schemas/SeriesPoint" } }
+
+    Event:
+      type: object
+      required: [id, project_id, distribution_id, kind, occurred_at, title, version, url, created_by]
+      properties:
+        id: { type: integer, format: int64 }
+        project_id: { type: string, format: uuid }
+        distribution_id: { type: [string, "null"], format: uuid }
+        kind: { type: string, enum: [release, annotation] }
+        occurred_at: { type: string, format: date-time }
+        title: { type: string }
+        version: { type: string }
+        url: { type: string }
+        created_by: { type: string }
+
+    ListingItem:
+      type: object
+      required: [distribution_id, registry, identifier, fetched_at, listing]
+      properties:
+        distribution_id: { type: string, format: uuid }
+        registry: { $ref: "#/components/schemas/Registry" }
+        identifier: { type: string }
+        fetched_at: { type: string, format: date-time }
+        listing:
+          type: object
+          description: Normalized metadata (name, description, keywords, homepage, repository_url, license, latest_version, notes, extra)
+          additionalProperties: true
+
+    ListingKit:
+      type: object
+      required: [reference_source, snippets, checklist]
+      properties:
+        reference_source: { type: string, description: ".liftoss.yaml or GitHub" }
+        snippets:
+          type: array
+          items:
+            type: object
+            required: [registry, file, language, content]
+            properties:
+              registry: { $ref: "#/components/schemas/Registry" }
+              file: { type: string, description: "File the snippet belongs in (package.json, Dockerfile…)" }
+              language: { type: string }
+              content: { type: string }
+              note: { type: string }
+        checklist:
+          type: array
+          items:
+            type: object
+            required: [registry, identifier, field, label, settings_url, status]
+            properties:
+              registry: { $ref: "#/components/schemas/Registry" }
+              identifier: { type: string }
+              field: { type: string }
+              label: { type: string }
+              value: { type: string, description: "Copy-ready value (empty when there is nothing to copy)" }
+              settings_url: { type: string, format: uri }
+              status: { type: string, enum: [done, todo, unknown] }
+
+    Finding:
+      type: object
+      required: [id, project_id, distribution_id, category, rule, severity, status, title, detail, first_seen_at, last_seen_at, resolved_at]
+      properties:
+        id: { type: integer, format: int64 }
+        project_id: { type: string, format: uuid }
+        distribution_id: { type: [string, "null"], format: uuid }
+        category: { type: string, enum: [lint, security] }
+        rule: { type: string }
+        severity: { type: string, enum: [info, low, medium, high, critical] }
+        status: { type: string, enum: [open, resolved, dismissed] }
+        title: { type: string }
+        detail: { type: object, additionalProperties: true }
+        first_seen_at: { type: string, format: date-time }
+        last_seen_at: { type: string, format: date-time }
+        resolved_at: { type: [string, "null"], format: date-time }
+
+    Propagation:
+      type: object
+      required: [reference_version, reference_at, channels]
+      properties:
+        reference_version: { type: string, description: "Latest GitHub release (empty if none)" }
+        reference_at: { type: [string, "null"], format: date-time }
+        channels:
+          type: array
+          items:
+            type: object
+            required: [distribution_id, registry, identifier, latest_version, latest_version_at, status, lag]
+            properties:
+              distribution_id: { type: string, format: uuid }
+              registry: { $ref: "#/components/schemas/Registry" }
+              identifier: { type: string }
+              latest_version: { type: string }
+              latest_version_at: { type: [string, "null"], format: date-time }
+              status:
+                type: string
+                enum: [up_to_date, behind, ahead, unknown]
+              lag: { type: string, description: "Human-readable lag behind the reference, if behind" }
+
+    Coverage:
+      type: object
+      required: [kinds, evidence, present, gaps, note]
+      properties:
+        kinds:
+          type: array
+          description: What the project is inferred to ship, from the channels tracked
+          items: { type: string, enum: [binary, container] }
+        evidence: { type: array, items: { type: string } }
+        present: { type: array, items: { $ref: "#/components/schemas/Registry" } }
+        gaps:
+          type: array
+          items:
+            type: object
+            required: [registry, priority, kind, reason]
+            properties:
+              registry: { $ref: "#/components/schemas/Registry" }
+              priority: { type: string, enum: [recommended, optional] }
+              kind: { type: string, enum: [binary, container] }
+              reason: { type: string }
+        note: { type: string }
+
+    Reach:
+      type: object
+      required: [items, done, open, dismissed, types, note]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ReachItem" } }
+        done: { type: integer }
+        open: { type: integer }
+        dismissed: { type: integer }
+        types:
+          type: array
+          description: What the project is, as declared in the reach section of .liftoss.yaml, otherwise inferred from the channels tracked.
+          items: { type: string }
+        note: { type: string }
+    ReachItem:
+      type: object
+      required: [key, group, title, impact, effort, kind, status, source]
+      properties:
+        key: { type: string, description: "Stable identifier, for example finding:npm/readme-missing:<distribution id>, coverage:homebrew or kit:dockerhub:logo." }
+        group: { type: string, enum: [listing, distribution, discovery, community] }
+        title: { type: string }
+        why: { type: string }
+        how: { type: string }
+        link: { type: string }
+        impact: { type: string, enum: [high, medium, low], description: "Editorial label, not a measurement." }
+        effort: { type: string, enum: [minutes, hour, day], description: "Editorial label, not a measurement." }
+        kind: { type: string, enum: [auto, manual], description: "auto resolves when the underlying check passes; manual is ticked by a maintainer." }
+        status: { type: string, enum: [todo, done, dismissed] }
+        source: { type: string, enum: [finding, coverage, kit, catalog] }
+        registry: { $ref: "#/components/schemas/Registry" }
+        note: { type: string }
+    Milestones:
+      type: object
+      required: [items, best_week]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [metric, label, value, quality, reached, next, note]
+            properties:
+              metric: { type: string }
+              label: { type: string }
+              value: { type: integer, format: int64 }
+              quality: { $ref: "#/components/schemas/Quality" }
+              reached: { type: integer, format: int64, description: "Largest threshold at or below the value (0 if none)" }
+              next: { type: integer, format: int64, description: "Smallest threshold above the value (0 if none)" }
+              note: { type: string }
+        best_week:
+          type: [object, "null"]
+          description: Best 7 consecutive tracked days of downloads; null until a full window exists
+          required: [value, from, to, current, note]
+          properties:
+            value: { type: integer, format: int64 }
+            from: { type: string, format: date }
+            to: { type: string, format: date }
+            current: { type: boolean, description: "The window ends yesterday: a record in progress" }
+            note: { type: string }
+
+    Adoption:
+      type: object
+      required: [index, quality, channels, left_out, formula, note]
+      properties:
+        index: { type: [number, "null"], description: "100 = as usual for this project; null when no channel qualifies" }
+        quality: { $ref: "#/components/schemas/Quality" }
+        channels:
+          type: array
+          items:
+            type: object
+            required: [distribution_id, registry, identifier, recent, typical, index, weight, quality]
+            properties:
+              distribution_id: { type: string, format: uuid }
+              registry: { $ref: "#/components/schemas/Registry" }
+              identifier: { type: string }
+              recent: { type: integer, format: int64, description: "Downloads of the last 30 days" }
+              typical: { type: integer, format: int64, description: "Median of the rolling 30-day totals over the previous 12 months" }
+              index: { type: number }
+              weight: { type: number, description: "Share of the recent downloads of the included channels (0 to 1)" }
+              quality: { $ref: "#/components/schemas/Quality" }
+        left_out:
+          type: array
+          items:
+            type: object
+            required: [distribution_id, registry, identifier, reason]
+            properties:
+              distribution_id: { type: string, format: uuid }
+              registry: { $ref: "#/components/schemas/Registry" }
+              identifier: { type: string }
+              reason: { type: string }
+        formula: { type: string }
+        note: { type: string }
+
+    TelemetryLink:
+      type: object
+      required: [name, target_url, created_at]
+      properties:
+        name: { type: string }
+        target_url: { type: string }
+        created_at: { type: string, format: date-time }
+
+    TelemetryPoint:
+      type: object
+      required: [day, value, unique, quality, spike]
+      properties:
+        day: { type: string, format: date }
+        value: { type: integer, format: int64 }
+        unique: { type: [integer, "null"], format: int64, description: "Distinct visitors that day; null when none could be de-duplicated" }
+        quality: { $ref: "#/components/schemas/Quality" }
+        spike: { type: boolean, description: "More than 10× the 28-day median: possible inflation" }
+
+    TelemetryKind:
+      type: object
+      required: [kind, total, unique, quality, notes, points, breakdowns]
+      properties:
+        kind: { type: string, enum: [pixel, beacon, redirect, client] }
+        total: { type: integer, format: int64 }
+        unique: { type: integer, format: int64, description: "Sum of daily distinct visitors" }
+        quality: { $ref: "#/components/schemas/Quality" }
+        notes: { type: array, items: { type: string } }
+        points: { type: array, items: { $ref: "#/components/schemas/TelemetryPoint" } }
+        breakdowns:
+          type: array
+          items:
+            type: object
+            required: [dimension, items, other]
+            properties:
+              dimension: { type: string, enum: [source, country, path, referrer_host, asset, version, client, protocol] }
+              items:
+                type: array
+                items:
+                  type: object
+                  required: [value, count]
+                  properties:
+                    value: { type: string }
+                    count: { type: integer, format: int64 }
+              other: { type: integer, format: int64, description: "Hits in buckets below the minimum count" }
+
+    Telemetry:
+      type: object
+      required: [enabled, instance_enabled, id, redirects_enabled, country_enabled, attribution, endpoints, snippets, links,
+        from, to, min_breakdown_count, kinds]
+      properties:
+        enabled: { type: boolean }
+        instance_enabled: { type: boolean, description: "public.telemetry.enabled" }
+        id: { type: [string, "null"] }
+        redirects_enabled: { type: boolean, description: "Download redirects need verified ownership" }
+        country_enabled: { type: boolean }
+        attribution: { type: string, description: "GeoIP data attribution (when country_enabled)" }
+        endpoints:
+          type: [object, "null"]
+          required: [pixel, badge, beacon, beacon_gif, redirect, client, policy]
+          properties:
+            pixel: { type: string }
+            badge: { type: string }
+            beacon: { type: string }
+            beacon_gif: { type: string }
+            redirect: { type: string, description: "Prefix of download links" }
+            client: { type: string, description: "Where an MCP server reports the AI client that connected" }
+            policy: { type: string, description: "Public page saying what the project measures" }
+        snippets:
+          type: array
+          items:
+            type: object
+            required: [id, label, language, content, note]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              language: { type: string }
+              content: { type: string }
+              note: { type: string }
+        links: { type: array, items: { $ref: "#/components/schemas/TelemetryLink" } }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        min_breakdown_count: { type: integer }
+        kinds: { type: array, items: { $ref: "#/components/schemas/TelemetryKind" } }

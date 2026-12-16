@@ -1,0 +1,26 @@
+{
+  "token": "firefox",
+  "full_token": "firefox",
+  "tap": "homebrew/cask",
+  "name": [
+    "Mozilla Firefox"
+  ],
+  "desc": "Web browser",
+  "homepage": "https://www.mozilla.org/firefox/",
+  "version": "159.0.1",
+  "deprecated": false,
+  "disabled": false,
+  "analytics": {
+    "install": {
+      "30d": {
+        "firefox": 12734
+      },
+      "90d": {
+        "firefox": 33246
+      },
+      "365d": {
+        "firefox": 182565
+      }
+    }
+  }
+}

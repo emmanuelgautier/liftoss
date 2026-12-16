@@ -1,0 +1,34 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/liftoss
+/bin/
+
+# Test / coverage output
+*.test
+*.out
+coverage.html
+
+# Go workspace file
+go.work
+go.work.sum
+__debug_bin*
+
+# GoReleaser
+/dist/
+
+# Web
+web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+web/.tanstack/
+web/*.tsbuildinfo
+
+# Local config / secrets
+/config.yaml
+*.local.yaml
+.env
+.env.*

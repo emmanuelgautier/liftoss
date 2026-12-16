@@ -1,0 +1,479 @@
+{
+  "info": {
+    "name": "attrs",
+    "summary": "Classes Without Boilerplate",
+    "keywords": "attribute, boilerplate, class",
+    "license": null,
+    "license_expression": "MIT",
+    "home_page": null,
+    "project_urls": {
+      "Changelog": "https://www.attrs.org/en/stable/changelog.html",
+      "Documentation": "https://www.attrs.org/",
+      "Funding": "https://github.com/sponsors/hynek",
+      "GitHub": "https://github.com/python-attrs/attrs",
+      "Tidelift": "https://tidelift.com/subscription/pkg/pypi-attrs?utm_source=pypi-attrs&utm_medium=pypi"
+    },
+    "version": "26.1.0",
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.9",
+      "Programming Language :: Python :: Implementation :: CPython",
+      "Programming Language :: Python :: Implementation :: PyPy",
+      "Typing :: Typed"
+    ],
+    "requires_python": ">=3.9"
+  },
+  "urls": [
+    {
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "upload_time_iso_8601": "2026-03-19T14:22:23.645947Z"
+    },
+    {
+      "filename": "attrs-26.1.0.tar.gz",
+      "upload_time_iso_8601": "2026-03-19T14:22:25.026315Z"
+    }
+  ],
+  "releases": {
+    "15.0.0": [
+      {
+        "filename": "attrs-15.0.0-py2-none-any.whl",
+        "upload_time_iso_8601": "2015-04-15T21:55:50.251009Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-15.0.0.tar.gz",
+        "upload_time_iso_8601": "2015-04-15T21:55:53.369068Z",
+        "yanked": false
+      }
+    ],
+    "15.0.0a1": [
+      {
+        "filename": "attrs-15.0.0a1-py2-none-any.whl",
+        "upload_time_iso_8601": "2015-02-21T10:42:56.582807Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-15.0.0a1.tar.gz",
+        "upload_time_iso_8601": "2015-02-21T10:42:59.378161Z",
+        "yanked": false
+      }
+    ],
+    "15.1.0": [
+      {
+        "filename": "attrs-15.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2015-08-20T11:57:17.530542Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-15.1.0.tar.gz",
+        "upload_time_iso_8601": "2015-08-20T11:57:22.305374Z",
+        "yanked": false
+      }
+    ],
+    "15.2.0": [
+      {
+        "filename": "attrs-15.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2015-12-08T15:30:03.679800Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-15.2.0.tar.gz",
+        "upload_time_iso_8601": "2015-12-08T15:30:16.048870Z",
+        "yanked": false
+      }
+    ],
+    "16.0.0": [
+      {
+        "filename": "attrs-16.0.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2016-05-23T18:34:03.061165Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-16.0.0.tar.gz",
+        "upload_time_iso_8601": "2016-05-23T18:34:06.892305Z",
+        "yanked": false
+      }
+    ],
+    "16.1.0": [
+      {
+        "filename": "attrs-16.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2016-08-30T10:32:22.869856Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-16.1.0.tar.gz",
+        "upload_time_iso_8601": "2016-08-30T10:32:25.635264Z",
+        "yanked": false
+      }
+    ],
+    "16.2.0": [
+      {
+        "filename": "attrs-16.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2016-09-17T06:00:38.253953Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-16.2.0.tar.gz",
+        "upload_time_iso_8601": "2016-09-17T06:00:41.483537Z",
+        "yanked": false
+      }
+    ],
+    "16.3.0": [
+      {
+        "filename": "attrs-16.3.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2016-11-24T13:07:06.666447Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-16.3.0.tar.gz",
+        "upload_time_iso_8601": "2016-11-24T13:07:09.172697Z",
+        "yanked": false
+      }
+    ],
+    "17.1.0": [
+      {
+        "filename": "attrs-17.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2017-05-16T17:04:23.980103Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-17.1.0.tar.gz",
+        "upload_time_iso_8601": "2017-05-16T17:04:26.140875Z",
+        "yanked": false
+      }
+    ],
+    "17.2.0": [
+      {
+        "filename": "attrs-17.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2017-05-24T18:04:08.794865Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-17.2.0.tar.gz",
+        "upload_time_iso_8601": "2017-05-24T18:04:10.450723Z",
+        "yanked": false
+      }
+    ],
+    "17.3.0": [
+      {
+        "filename": "attrs-17.3.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2017-11-08T17:57:49.567410Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-17.3.0.tar.gz",
+        "upload_time_iso_8601": "2017-11-08T17:57:51.909914Z",
+        "yanked": false
+      }
+    ],
+    "17.4.0": [
+      {
+        "filename": "attrs-17.4.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2017-12-30T08:20:05.582456Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-17.4.0.tar.gz",
+        "upload_time_iso_8601": "2017-12-30T08:20:08.575620Z",
+        "yanked": false
+      }
+    ],
+    "18.1.0": [
+      {
+        "filename": "attrs-18.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2018-05-03T16:42:28.414080Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-18.1.0.tar.gz",
+        "upload_time_iso_8601": "2018-05-03T16:42:31.212442Z",
+        "yanked": false
+      }
+    ],
+    "18.2.0": [
+      {
+        "filename": "attrs-18.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2018-09-01T04:50:57.813453Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-18.2.0.tar.gz",
+        "upload_time_iso_8601": "2018-09-01T04:51:00.331222Z",
+        "yanked": false
+      }
+    ],
+    "19.1.0": [
+      {
+        "filename": "attrs-19.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2019-03-03T09:07:56.654247Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-19.1.0.tar.gz",
+        "upload_time_iso_8601": "2019-03-03T09:07:58.826025Z",
+        "yanked": false
+      }
+    ],
+    "19.2.0": [
+      {
+        "filename": "attrs-19.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2019-10-01T15:08:40.534786Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-19.2.0.tar.gz",
+        "upload_time_iso_8601": "2019-10-01T15:08:50.014651Z",
+        "yanked": false
+      }
+    ],
+    "19.3.0": [
+      {
+        "filename": "attrs-19.3.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2019-10-15T05:52:40.702145Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-19.3.0.tar.gz",
+        "upload_time_iso_8601": "2019-10-15T05:52:42.950692Z",
+        "yanked": false
+      }
+    ],
+    "20.1.0": [
+      {
+        "filename": "attrs-20.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2020-08-20T17:23:25.163647Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-20.1.0.tar.gz",
+        "upload_time_iso_8601": "2020-08-20T17:23:27.450778Z",
+        "yanked": false
+      }
+    ],
+    "20.2.0": [
+      {
+        "filename": "attrs-20.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2020-09-05T10:24:44.902598Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-20.2.0.tar.gz",
+        "upload_time_iso_8601": "2020-09-05T10:24:46.565554Z",
+        "yanked": false
+      }
+    ],
+    "20.3.0": [
+      {
+        "filename": "attrs-20.3.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2020-11-05T10:04:47.447971Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-20.3.0.tar.gz",
+        "upload_time_iso_8601": "2020-11-05T10:04:49.278776Z",
+        "yanked": false
+      }
+    ],
+    "21.1.0": [
+      {
+        "filename": "attrs-21.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2021-05-06T08:26:59.426069Z",
+        "yanked": true
+      },
+      {
+        "filename": "attrs-21.1.0.tar.gz",
+        "upload_time_iso_8601": "2021-05-06T08:27:01.182498Z",
+        "yanked": true
+      }
+    ],
+    "21.2.0": [
+      {
+        "filename": "attrs-21.2.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2021-05-07T09:32:13.542057Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-21.2.0.tar.gz",
+        "upload_time_iso_8601": "2021-05-07T09:32:16.271934Z",
+        "yanked": false
+      }
+    ],
+    "21.3.0": [
+      {
+        "filename": "attrs-21.3.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2021-12-28T06:07:16.361056Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-21.3.0.tar.gz",
+        "upload_time_iso_8601": "2021-12-28T06:07:18.543205Z",
+        "yanked": false
+      }
+    ],
+    "21.4.0": [
+      {
+        "filename": "attrs-21.4.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2021-12-29T13:15:06.703351Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-21.4.0.tar.gz",
+        "upload_time_iso_8601": "2021-12-29T13:15:09.056893Z",
+        "yanked": false
+      }
+    ],
+    "22.1.0": [
+      {
+        "filename": "attrs-22.1.0-py2.py3-none-any.whl",
+        "upload_time_iso_8601": "2022-07-28T13:20:27.076261Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-22.1.0.tar.gz",
+        "upload_time_iso_8601": "2022-07-28T13:20:29.371925Z",
+        "yanked": false
+      }
+    ],
+    "22.2.0": [
+      {
+        "filename": "attrs-22.2.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2022-12-21T09:48:49.401035Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-22.2.0.tar.gz",
+        "upload_time_iso_8601": "2022-12-21T09:48:51.773683Z",
+        "yanked": false
+      }
+    ],
+    "23.1.0": [
+      {
+        "filename": "attrs-23.1.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2023-04-16T10:48:16.358050Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-23.1.0.tar.gz",
+        "upload_time_iso_8601": "2023-04-16T10:48:18.214466Z",
+        "yanked": false
+      }
+    ],
+    "23.2.0": [
+      {
+        "filename": "attrs-23.2.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2023-12-31T06:30:30.772444Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-23.2.0.tar.gz",
+        "upload_time_iso_8601": "2023-12-31T06:30:32.926764Z",
+        "yanked": false
+      }
+    ],
+    "24.1.0": [
+      {
+        "filename": "attrs-24.1.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2024-08-03T14:30:18.451327Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-24.1.0.tar.gz",
+        "upload_time_iso_8601": "2024-08-03T14:30:20.623468Z",
+        "yanked": false
+      }
+    ],
+    "24.2.0": [
+      {
+        "filename": "attrs-24.2.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2024-08-06T14:37:36.958006Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-24.2.0.tar.gz",
+        "upload_time_iso_8601": "2024-08-06T14:37:38.364373Z",
+        "yanked": false
+      }
+    ],
+    "24.3.0": [
+      {
+        "filename": "attrs-24.3.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2024-12-16T06:59:26.977525Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-24.3.0.tar.gz",
+        "upload_time_iso_8601": "2024-12-16T06:59:29.899504Z",
+        "yanked": false
+      }
+    ],
+    "25.1.0": [
+      {
+        "filename": "attrs-25.1.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2025-01-25T11:30:10.164985Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-25.1.0.tar.gz",
+        "upload_time_iso_8601": "2025-01-25T11:30:12.508466Z",
+        "yanked": false
+      }
+    ],
+    "25.2.0": [
+      {
+        "filename": "attrs-25.2.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2025-03-12T10:02:22.569652Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-25.2.0.tar.gz",
+        "upload_time_iso_8601": "2025-03-12T10:02:24.562043Z",
+        "yanked": false
+      }
+    ],
+    "25.3.0": [
+      {
+        "filename": "attrs-25.3.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2025-03-13T11:10:21.140999Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-25.3.0.tar.gz",
+        "upload_time_iso_8601": "2025-03-13T11:10:22.779106Z",
+        "yanked": false
+      }
+    ],
+    "25.4.0": [
+      {
+        "filename": "attrs-25.4.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2025-10-06T13:54:43.170512Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-25.4.0.tar.gz",
+        "upload_time_iso_8601": "2025-10-06T13:54:44.725223Z",
+        "yanked": false
+      }
+    ],
+    "26.1.0": [
+      {
+        "filename": "attrs-26.1.0-py3-none-any.whl",
+        "upload_time_iso_8601": "2026-03-19T14:22:23.645947Z",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-26.1.0.tar.gz",
+        "upload_time_iso_8601": "2026-03-19T14:22:25.026315Z",
+        "yanked": false
+      }
+    ]
+  },
+  "ownership": {
+    "organization": "attrs",
+    "roles": []
+  }
+}

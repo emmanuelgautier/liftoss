@@ -1,0 +1,34 @@
+{
+  "full_name": "acme/widget",
+  "html_url": "https://github.com/acme/widget",
+  "description": "API Security Vulnerability Scanner designed to help you secure your APIs.",
+  "homepage": "https://acme.example/widget/",
+  "topics": [
+    "api-security",
+    "api-security-testing",
+    "api-testing",
+    "authentication",
+    "authorization",
+    "cybersecurity",
+    "dast",
+    "graphql",
+    "jwt",
+    "openapi",
+    "owasp-top-10",
+    "security",
+    "security-scanner",
+    "security-tools",
+    "vulnerability-scanners"
+  ],
+  "default_branch": "main",
+  "stargazers_count": 292,
+  "forks_count": 38,
+  "subscribers_count": 2,
+  "watchers_count": 292,
+  "open_issues_count": 19,
+  "archived": false,
+  "private": false,
+  "license": {
+    "spdx_id": "MIT"
+  }
+}

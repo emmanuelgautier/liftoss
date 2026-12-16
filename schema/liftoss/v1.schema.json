@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/emmanuelgautier/liftoss/schema/liftoss/v1.schema.json",
+  "title": ".liftoss.yaml",
+  "description": "Per-repository liftoss manifest, at the root of the default branch. It proves ownership (verification), declares distributions that cannot be auto-detected, and is the single source of truth for listing metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "Manifest format version."
+    },
+    "verification": {
+      "type": "string",
+      "pattern": "^liftoss-verify=[A-Za-z0-9_-]{16,128}$",
+      "description": "Ownership verification token, copied from the project's verification page in liftoss. Not a secret: it only proves that whoever can push to the default branch asked liftoss to track this repository."
+    },
+    "distributions": {
+      "type": "array",
+      "description": "Distributions to track in addition to (or instead of) auto-discovered ones.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["registry", "name"],
+        "properties": {
+          "registry": {
+            "type": "string",
+            "enum": ["npm", "pypi", "dockerhub", "go", "ghcr", "homebrew", "crates", "snapcraft", "chocolatey", "nuget", "winget", "scoop", "mcp", "githubmcp", "smithery"],
+            "description": "Registries without a connector yet are accepted and reported as unsupported."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Package name, image (namespace/name) or module path."
+          }
+        }
+      }
+    },
+    "ignore": {
+      "type": "array",
+      "description": "Auto-discovered distributions to leave out, as registry:name (e.g. npm:my-internal-tool).",
+      "items": { "type": "string", "pattern": "^[a-z]+:.+$" }
+    },
+    "listing": {
+      "$ref": "#/$defs/listing"
+    },
+    "mcp": {
+      "$ref": "#/$defs/mcp"
+    },
+    "reach": {
+      "$ref": "#/$defs/reach"
+    }
+  },
+  "$defs": {
+    "reach": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the project ships and which reach checklist suggestions never apply to it.",
+      "properties": {
+        "types": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "What the project is. Declared types replace the ones liftoss infers from the channels it tracks.",
+          "items": { "type": "string", "enum": ["library", "cli", "desktop-app", "container", "mcp-server", "service"] }
+        },
+        "skip": {
+          "type": "array",
+          "maxItems": 100,
+          "description": "Checklist item keys that never apply, for example catalog:launch-post.",
+          "items": { "type": "string", "maxLength": 200, "pattern": "^(finding|coverage|kit|catalog):.+$" }
+        }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The project's MCP server: what the tool-description rules and the generated server.json and install section read. liftoss never starts the server.",
+      "properties": {
+        "tools_file": { "type": "string", "pattern": "^[A-Za-z0-9._/-]{1,200}$", "description": "Path in the repository to a saved tools/list result (JSON), checked by the tool-description rules." },
+        "args": { "type": "array", "maxItems": 20, "items": { "type": "string" }, "description": "Arguments the server needs after the package name, e.g. [\"--stdio\"]." },
+        "environment": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "Environment variables the server reads.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,99}$" },
+              "description": { "type": "string", "maxLength": 300 },
+              "required": { "type": "boolean" },
+              "secret": { "type": "boolean", "description": "The value is a secret (an API key): it is never shown." }
+            }
+          }
+        },
+        "packages": {
+          "type": "array",
+          "description": "Packages of the server outside the tracked registries.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "identifier"],
+            "properties": {
+              "type": { "enum": ["nuget", "mcpb"] },
+              "identifier": { "type": "string", "minLength": 1, "maxLength": 300, "description": "A NuGet package id, or the URL of the .mcpb file." },
+              "version": { "type": "string" },
+              "file_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Required for mcpb: the SHA-256 of the file." }
+            }
+          }
+        }
+      }
+    },
+    "listing": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Listing consistency: canonical metadata that `liftoss lint` compares with each registry.",
+      "properties": {
+        "one_liner": { "type": "string", "maxLength": 100, "description": "Short description; fits Docker Hub's 100-character limit." },
+        "pitch": { "type": "string", "maxLength": 5000, "description": "Longer description." },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,49}$" },
+          "description": "Keywords / topics. GitHub allows 20 lowercase topics."
+        },
+        "homepage": { "type": "string", "format": "uri" },
+        "documentation": { "type": "string", "format": "uri" },
+        "license": { "type": "string", "description": "SPDX license expression." },
+        "icon": { "type": "string", "description": "Path in the repository or https URL." }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "metrics": [
+    {
+      "status": "OK",
+      "snap_id": "bAhxNQOAnNYAPtWRSEtKqGtJ2H3IM4gp",
+      "metric_name": "installed_base_by_channel",
+      "buckets": [
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06"
+      ],
+      "series": [
+        {
+          "name": "stable",
+          "values": [
+            100,
+            105,
+            null
+          ],
+          "currently_released": true
+        },
+        {
+          "name": "edge",
+          "values": [
+            3,
+            null,
+            null
+          ],
+          "currently_released": true
+        }
+      ]
+    },
+    {
+      "status": "OK",
+      "snap_id": "bAhxNQOAnNYAPtWRSEtKqGtJ2H3IM4gp",
+      "metric_name": "installed_base_by_country",
+      "buckets": [
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06"
+      ],
+      "series": [
+        {
+          "name": "US",
+          "values": [
+            60,
+            63,
+            null
+          ]
+        },
+        {
+          "name": "FR",
+          "values": [
+            40,
+            42,
+            null
+          ]
+        },
+        {
+          "name": "DE",
+          "values": [
+            3,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "status": "OK",
+      "snap_id": "bAhxNQOAnNYAPtWRSEtKqGtJ2H3IM4gp",
+      "metric_name": "installed_base_by_version",
+      "buckets": [
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06"
+      ],
+      "series": [
+        {
+          "name": "0.10.0",
+          "values": [
+            90,
+            100,
+            null
+          ]
+        },
+        {
+          "name": "0.9.0",
+          "values": [
+            13,
+            5,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "status": "NO_DATA",
+      "snap_id": "bAhxNQOAnNYAPtWRSEtKqGtJ2H3IM4gp",
+      "metric_name": "installed_base_by_operating_system",
+      "buckets": [
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06"
+      ],
+      "series": []
+    }
+  ]
+}

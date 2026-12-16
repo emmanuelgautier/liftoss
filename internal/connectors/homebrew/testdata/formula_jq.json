@@ -1,0 +1,31 @@
+{
+  "name": "jq",
+  "full_name": "jq",
+  "tap": "homebrew/core",
+  "desc": "Lightweight and flexible command-line JSON processor",
+  "homepage": "https://jqlang.github.io/jq/",
+  "license": "MIT",
+  "versions": {
+    "stable": "1.8.2",
+    "head": "HEAD",
+    "bottle": true
+  },
+  "deprecated": false,
+  "disabled": false,
+  "analytics": {
+    "install": {
+      "30d": {
+        "jq": 62536,
+        "jq --HEAD": 46
+      },
+      "90d": {
+        "jq": 179469,
+        "jq --HEAD": 458
+      },
+      "365d": {
+        "jq": 817794,
+        "jq --HEAD": 3638
+      }
+    }
+  }
+}

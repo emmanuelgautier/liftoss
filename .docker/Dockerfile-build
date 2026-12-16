@@ -1,0 +1,32 @@
+# Local build: web app, then the Go binary with the web app embedded, then a
+# distroless image. docker-compose.yml runs every service from this one image
+# with a different `liftoss <command>`. Releases use Dockerfile-goreleaser.
+
+FROM node:24-alpine AS web
+WORKDIR /src/web
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable
+COPY web/package.json web/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY web/ ./
+COPY openapi/ /src/openapi/
+RUN pnpm build
+
+FROM golang:1.27-trixie AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+COPY --from=web /src/web/dist ./web/dist
+ARG VERSION=dev
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/liftoss ./cmd/liftoss
+
+FROM gcr.io/distroless/static-debian13:nonroot
+WORKDIR /app
+COPY --from=builder --chown=nonroot:nonroot /out/liftoss ./
+# Runtime-read files: the OpenAPI spec (served by `serve api` in dev mode)
+# and the .liftoss.yaml JSON schema.
+COPY --chown=nonroot:nonroot openapi/ ./openapi/
+COPY --chown=nonroot:nonroot schema/ ./schema/
+USER nonroot:nonroot
+ENTRYPOINT ["/app/liftoss"]

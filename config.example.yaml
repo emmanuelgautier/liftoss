@@ -1,0 +1,130 @@
+# liftoss configuration example. One document for every subcommand:
+#
+#   liftoss -c config.yaml serve api
+#   liftoss -c config.yaml serve public
+#   liftoss -c config.yaml worker
+#
+# Every key can be overridden by an env var: prefix LIFTOSS_, "__" between
+# levels, e.g. LIFTOSS_STORAGE__DSN or LIFTOSS_AUTH__OIDC__ISSUER_URL.
+# Put secrets (DSN password, master key, tokens) in env vars, not in files.
+# Full reference: docs/configuration.md
+
+log:
+  level: info        # debug | info | warn | error
+  format: json       # json | text
+
+storage:
+  # Postgres 17. Prefer LIFTOSS_STORAGE__DSN.
+  dsn: postgres://liftoss:CHANGE_ME@localhost:5432/liftoss?sslmode=disable
+  # Each process has its own pool, so one cannot starve another.
+  api_pool: { max_conns: 10, min_conns: 1 }
+  public_pool: { max_conns: 10, min_conns: 1 }
+  worker_pool: { max_conns: 8, min_conns: 1 }
+
+api:
+  # `serve api`: REST API, web UI, MCP. Keep it on an internal network or
+  # behind a reverse proxy with TLS.
+  listen_addr: 127.0.0.1:8080
+  base_url: https://liftoss.example.com          # how users reach the UI/API
+  public_base_url: https://badges.example.com    # how the world reaches `serve public`
+  dev_mode: false                                # serves /openapi.yaml and /docs
+  cors_allowed_origins: []                       # the embedded UI is same-origin
+  rate_limit: { requests_per_sec: 20, burst: 40 }
+  mcp_enabled: true
+  web:
+    enabled: true
+    # A *public* OIDC client (Authorization Code + PKCE, no secret) with
+    # redirect URI <base_url>/auth/callback.
+    oidc_client_id: liftoss-web
+    oidc_scopes: [openid, profile, email]
+    # RFC 8707 resource requested at login so access tokens carry this API's
+    # audience (usually the same value as auth.oidc.audience). Leave empty if
+    # your provider sets the audience another way.
+    oidc_resource: ""
+
+public:
+  # `serve public`: badges, public project data and telemetry. Internet-facing.
+  listen_addr: 0.0.0.0:8081
+  base_url: https://badges.example.com
+  rate_limit: { requests_per_sec: 5, burst: 30 }  # per client IP, in memory only
+  badge_cache_ttl: 1h
+  # Reverse proxies whose X-Forwarded-For is trusted (CIDRs).
+  trusted_proxies: []
+  telemetry:
+    # README pixel, docs beacon and download redirect (docs/telemetry.md).
+    # Off by default; each project must also turn it on. Read
+    # docs/privacy.md before enabling it on an internet-facing instance.
+    enabled: false
+    # Optional local country database (MaxMind DB format), e.g. DB-IP Lite
+    # Country (CC BY 4.0): https://db-ip.com/db/download/ip-to-country-lite
+    geoip_db: ""
+    min_breakdown_count: 10   # smaller buckets are shown as "other"
+    flush_interval: 1m
+    rate_limit: { requests_per_sec: 0.2, burst: 10 }  # counted hits per IP and project
+
+worker:
+  concurrency: 4
+  collect_interval: 24h   # daily snapshots
+  backfill_days: 365      # npm history fetched when a package is added
+  health_addr: 127.0.0.1:8082
+
+auth:
+  methods: [api_key, oidc]
+  oidc:
+    # Any OIDC provider: Keycloak, Zitadel, Authentik, Auth0, Dex...
+    issuer_url: https://idp.example.com/realms/liftoss
+    # The audience of access tokens for this API. Use an API resource
+    # identifier (Keycloak audience mapper, Zitadel project ID, Auth0 API
+    # identifier, or this API's URL with RFC 8707: see api.web.oidc_resource).
+    audience: https://liftoss.example.com
+    required_scopes: []
+    # Opaque access tokens (e.g. Zitadel default) need introspection.
+    introspection:
+      enabled: false
+      client_id: ""
+      client_secret: ""     # prefer LIFTOSS_AUTH__OIDC__INTROSPECTION__CLIENT_SECRET
+
+collectors:
+  # Identify your instance to registries. A URL is enough; no email needed.
+  user_agent: "liftoss (+https://github.com/emmanuelgautier/liftoss)"
+  timeout: 20s
+  max_retries: 3
+  github:
+    # Optional but recommended: raises GitHub's limit from 60 to 5000
+    # requests/hour. A fine-grained token with NO permissions is enough
+    # (public repositories, read-only). Prefer LIFTOSS_COLLECTORS__GITHUB__TOKEN.
+    token: ""
+  pypistats:
+    include_mirrors: false
+  # Optional: `liftoss pypi-backfill` fills PyPI history older than
+  # pypistats.org's ~180 days from the public BigQuery dataset. Queries are
+  # billed to YOUR Google Cloud project; every run shows its estimate first.
+  pypi_bigquery:
+    enabled: false
+    # project_id: my-gcp-project
+    # credentials_file: /run/secrets/bigquery-jobuser.json   # roles/bigquery.jobUser only
+    # max_bytes_billed: 10737418240                            # hard cap per query (10 GiB)
+  ecosystems:
+    enabled: true          # dependents counts etc. (CC BY-SA 4.0, attributed in the UI)
+    requests_per_hour: 1000
+
+notifications:
+  # Notification channels (webhook, Slack, Discord) can only send to these
+  # hosts. Add the host of your own webhook receiver to use a generic webhook.
+  allowed_hosts: ["hooks.slack.com", "discord.com", "discordapp.com"]
+  timeout: 10s
+  # Email channels send through this server (unavailable while host is empty).
+  smtp:
+    host: ""
+    port: 587
+    username: ""
+    password: ""         # prefer LIFTOSS_NOTIFICATIONS__SMTP__PASSWORD
+    from: "liftoss@example.com"
+    security: starttls   # starttls | tls | none
+
+secrets:
+  backend: local
+  # 32 random bytes, base64: `liftoss secrets genkey`. Required by `serve
+  # api` and `worker`. Prefer LIFTOSS_SECRETS__MASTER_KEY. Back it up:
+  # losing it makes stored credentials unreadable.
+  master_key: ""

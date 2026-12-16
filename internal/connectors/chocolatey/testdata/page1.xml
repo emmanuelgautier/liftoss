@@ -1,0 +1,1079 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<feed xml:base="https://community.chocolatey.org/api/v2/" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom">
+  <title type="text">FindPackagesById</title>
+  <id>https://community.chocolatey.org/api/v2/FindPackagesById</id>
+  <updated>2026-11-08T09:34:56Z</updated>
+  <link rel="self" title="FindPackagesById" href="FindPackagesById" />
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.10.0')</id>
+    <title type="text">widget</title>
+    <summary type="text">Scan your APIs for security vulnerabilities and weaknesses.</summary>
+    <updated>2026-08-30T10:45:34Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.10.0')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.10.0')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.10.0" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.10.0</d:Version>
+      <d:Title>Widget</d:Title>
+      <d:Description>Scan your APIs for security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability api openapi developer</d:Tags>
+      <d:Copyright>Acme</d:Copyright>
+      <d:Created m:type="Edm.DateTime">2026-08-30T09:31:10.623</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">0</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">4</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.10.0</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.10.0</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">true</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">true</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language m:null="true"></d:Language>
+      <d:Published m:type="Edm.DateTime">2026-08-30T09:31:10.623</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>kN/5JHoTsZOQ3VWwqHf9/KvaagnxxoMvdKWtp9B+jIDD0u1z04szrd/wygXDhhJRNwjISFurVbA+bqxlSljTfw==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2485</d:PackageSize>
+      <d:ProjectUrl>https://github.com/acme/widget</d:ProjectUrl>
+      <d:ReleaseNotes m:null="true"></d:ReleaseNotes>
+      <d:ProjectSourceUrl></d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl></d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl></d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/d94c926e6b1c14fadf59fb0bc9e1089a</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2026-08-30T10:07:54.253</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2026-08-30T10:04:36.963</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2026-08-30T10:11:10.913</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2026-08-30T10:11:10.913</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2026-08-30T11:13:37.1377256Z</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.10.0/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^8FE0F570978CF3940E9FDB2B3B04C7E2DB7708A14DD31287789772FBB7E18A9A60C22471033329829E5969767A365465888FED0D25611A44E983E68884A8B034|https://github.com/acme/widget/releases/download/v0.10.0/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^3E44FCD73B3CDD52E52EAC37231D9DABBA0D7854801BF2B679DF1E96302E8DC3B2B3E39A3138477EB96773CE4F61FA264F8601733596EC6BD7B7CE63533C084F</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2026-08-30T10:11:10.913</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.9.0')</id>
+    <title type="text">widget</title>
+    <summary type="text">Scan your APIs for security vulnerabilities and weaknesses.</summary>
+    <updated>2026-05-02T00:30:25Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.9.0')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.9.0')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.9.0" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.9.0</d:Version>
+      <d:Title>Widget</d:Title>
+      <d:Description>Scan your APIs for security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability api openapi developer</d:Tags>
+      <d:Copyright>Acme</d:Copyright>
+      <d:Created m:type="Edm.DateTime">2026-04-14T22:56:10.517</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">0</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">10</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.9.0</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.9.0</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">true</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">true</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language m:null="true"></d:Language>
+      <d:Published m:type="Edm.DateTime">2026-04-14T22:56:10.517</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>OSTKPGtulNG+NgaMBh6MWZjn1BK9T2eNTvTJ6pPWuXhd9/QVQm7cbKHhL1JYC32/4ZZ2CdJ1FpFc5sKgXIdhvg==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2479</d:PackageSize>
+      <d:ProjectUrl>https://github.com/acme/widget</d:ProjectUrl>
+      <d:ReleaseNotes m:null="true"></d:ReleaseNotes>
+      <d:ProjectSourceUrl></d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl></d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl></d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/c3ef7025e187b8a4017babe57cd298ee</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2026-05-01T23:40:56.823</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2026-04-14T23:27:32.027</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2026-05-02T00:29:33.377</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2026-05-02T00:29:33.377</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2026-05-02T01:32:20.3735692Z</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.9.0/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^6DA32ECA05C8348DF01E389AB611709DB0D96B9D66AC20593524301FBA1CAC98E97398D8C6225E9A07357F4DBF17EC8166172826FA261259DE342B57B67233DD|https://github.com/acme/widget/releases/download/v0.9.0/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^ADEB0B0A39BA22310F7207A69EF71CEAA24ADD7D0EDE07D8FC1CCD152293AAC1025A7F0B796A98C49B8715D991E4EEDEB316E5E22638DEDE3014512859D4356C</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2026-05-02T00:29:33.377</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.10')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-12-07T23:50:00Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.10')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.10')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.10" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.10</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright m:null="true"></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2025-12-07T17:10:49.033</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">0</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">5</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.10</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.10</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">true</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">true</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language m:null="true"></d:Language>
+      <d:Published m:type="Edm.DateTime">2025-12-07T17:10:49.033</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>4dLWzWaLz5zpm+0nHWPH8oXA+tlyOoiAlYwRZiI585YoJkO/sbvhLokfF77RmupmFdrL+ALrPmDjR0R8Kc/7Rw==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2617</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes m:null="true"></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/d15ceb4834dc1dfa49462f28293c5af1</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2025-12-07T18:08:46.547</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2025-12-07T17:45:06.223</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2025-12-07T23:38:14.953</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2025-12-07T23:38:14.953</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2025-12-08T00:42:27.2045834Z</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.10/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^81F61FFE2A9C2B3957AA7E70B38E5B865597BB6F6212001807203CCC73E514715BB18F4E6FC379F307293A33778234DB34E2F84A8D968D8CAA4874B25219AFF0|https://github.com/acme/widget/releases/download/v0.8.10/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^5B17BA77C662A5CC874CC21E3EE1303531D11B5A298530C6E93D22548980A5C2FAB624DF71E07869A77FAFC66C9758613863790EBB7D408630F904478092DA6E</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2025-12-07T23:38:14.953</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.9')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-11-11T08:05:18Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.9')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.9')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.9" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.9</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2025-04-06T11:10:03.833</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">129</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.9</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.9</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">true</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">true</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2025-04-06T11:10:03.833</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>qRTsGqAqnnAb3XQBxBb17wOiBt/8RuBExCTJhDThk2Q4MoABqV0K6sWqIq/rQKPYmfZlAdRgccjzmS7FnPv/4w==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2619</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/d2714710caaf7365d396a8691d092b39</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2025-11-12T09:18:15.1619669Z</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2025-04-06T11:45:16.917</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2025-04-07T06:15:05.807</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2025-04-07T06:15:05.807</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2025-04-07T07:18:21.293</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.9/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^001A238D3D94997B47AD267588F7DCC92956E0CF1C0172276345C04C15AE58A500E00EB7DCEB3D25447E8BBE45811D454BF3783EBAB38ED7D1A0F825D3D877DC|https://github.com/acme/widget/releases/download/v0.8.9/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^FBDAC33EAD1EE690B1410C3D8DD92AB3FDA641B08F2DB7B54CE92DEED3F2509246E234C0DF635C854EF71ACB50FE2CA4CC0A5C94F6D80CEB7D81BA848E911D76</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2025-04-07T06:15:05.807</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.6')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-22T02:49:51Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.6')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.6')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.6" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.6</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-12-22T11:47:36.59</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">33</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.6</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.6</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-12-22T11:47:36.59</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>nF6zPCC6kQNnXKfAK2pNphMfmjj6ou1zrss4Uw/0AHqmtWgh8UPFauF6/+fOSBdHA0CdIHKBVF/xF7w3Dk1NHg==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2620</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/00ed1b196b0138eb9ee836c30567c3b7</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-12-22T12:40:45.233</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-12-22T12:21:41.443</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-12-22T18:37:23.217</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-12-22T18:37:23.217</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-12-22T19:39:34.543</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.6/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^A12B84595C50DB2A521B4C3B816AB038AE2DBCEF3232E4A36204CE3159DCC3512CAE123F6338A0F879451210994CA90BFAF21205909F7AE1B5315368633781F7|https://github.com/acme/widget/releases/download/v0.8.6/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^C8862F32A6052EC2F31D6A59061964862807D0CC534C29E99CB71C7A50E12EDD48E04896F4ECD0A599C7AC0FB7D64C1239D716589F4428E391368620FED77B51</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-12-22T18:37:23.217</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.7')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-21T23:49:46Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.7')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.7')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.7" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.7</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2025-01-18T16:29:54.723</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">39</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.7</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.7</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2025-01-18T16:29:54.723</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>aOZl4SRJy6V5lckx82iWHoNGfOeOcNc/OgA5O+TGvjIt42+V959U+nvUzr8BcIjC6zTGEaTwi9OCGCMkOmumKg==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2619</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/4eb6bede75642a5192fc9c6fec72c690</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2025-01-18T17:43:30.957</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2025-01-18T17:07:01.783</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2025-01-18T18:56:38.69</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2025-01-18T18:56:38.69</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2025-01-18T20:01:06.57</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.7/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^7629DAF956701A9C089A292DC458D350BA64260120E76514EBCE2C6EFD63264A2B6DEB862D2ED644BCA71E8BF13630CD7E1ABEF7AB0678E0FA564A7290E7194B|https://github.com/acme/widget/releases/download/v0.8.7/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^1CF7B4FDAEA504701C259931F60A869F262422B8932482BBBCEB182D9BDA4EFB4CE7FB9FB7DF06F7E9D37782E4885D270CA8ED241F3463EB152A0C6F2D9C7BD8</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2025-01-18T18:56:38.69</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.2')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-20T15:49:51Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.2')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.2')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.2" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.2</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-10-17T14:05:48.297</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">58</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.2</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.2</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-10-17T14:05:48.297</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>YcmUWQApaeCU918Xrkuk2AbG2sPlG/SR17KmgXw5WCmu6fglETm0893NiArdFpe2Z0Uw/Wc1WjpzAQziNdI27g==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2628</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/61f54e7eb2964c7e2379fa058324f979</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-10-17T14:41:47.92</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-10-17T14:38:18.057</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-10-17T15:23:39.347</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-10-17T15:23:39.347</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-10-17T16:27:34.123</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.2/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^466AD8BF7511519C448EAB5BCB9B172F8494DDBCE5FA3602B2A5B3A5C1BC1917DFC49DA54E16DBF4DDBDA3E82919A22CC3ED57F4CB03992086B0235924A60F28|https://github.com/acme/widget/releases/download/v0.8.2/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^83EB4D3D05C7FBBCC77B00E81426D83465E479B3E272572DF6404BFD94E8C2BE367E5D8F32EB1551527F7342B66941BA7C89BC325CF20FC09B16155D45696C8D</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-10-17T15:23:39.347</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.1')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-19T19:50:04Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.1')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.1')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.1" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.1</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-10-06T15:07:54.053</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">39</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.1</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.1</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-10-06T15:07:54.053</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>BleF2CYo2BC991jQiPbVHP0QE/K7HB48Iin/u4jDwEml0EEBlZT8B5lxUhDW5nk6ZX8vCS3N0cjx6n5tvW2o2g==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2626</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/21eb80d6c261295e234283c398c86724</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-10-07T03:11:29.773</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-10-06T15:43:52.087</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-10-07T03:55:23.307</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-10-07T03:55:23.307</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-10-07T05:30:10.803</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.1/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^E0B0FAF51D2978426E372AB80628980F1E03C5BB7AECF4FF48B6FA95E5DCFF1B72DBAD809750DB36D888AAA85CC5C7020520BD374C87681743CA3B18B0D55137|https://github.com/acme/widget/releases/download/v0.8.1/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^A2F17F831EBBD6AF8C74362D8A2F56E82BB1C9C0B6A28D6B329DD128DD6EBF34AE0ADD16F72882631B13A8AA7DF5AC58F674ED4517199F20E03FF93464D2D9D2</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-10-07T03:55:23.307</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.5')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-17T15:50:06Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.5')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.5')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.5" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.5</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-12-15T17:15:06.893</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">33</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.5</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.5</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-12-15T17:15:06.893</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>CjBEi/n4EdgYxDbBOMvk1zAeXbQnOhIcGoOuqHMYNJPe+ej6Z0WLf/MUlbSbx5WBCCG2puXKUSBWecyOm7TAeA==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2616</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/6a347a628c44e59983b0feaeb18b4d35</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-12-15T18:22:48.503</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-12-15T17:47:45.053</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-12-15T20:10:01.91</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-12-15T20:10:01.91</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-12-15T21:12:42.257</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.5/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^88EB00F652747059F96698D0CD2D95CBEA67F62651006F87C616C257D379CA3FAEABCE4644E6D5677341429682B85511DC87DDCFE95EC6CF1C0BD51B1017AE3D|https://github.com/acme/widget/releases/download/v0.8.5/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^8CA50C3011E760838B88D8792A4FDA72CFB1041F1DDF54FACBD01B978BB5C0FB301400B6E91AB7181B439783B9BE9AD1EE1BD8150A564AE39A1B900DECD3F6D8</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-12-15T20:10:01.91</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.7.1')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-16T21:49:59Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.7.1')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.7.1')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.7.1" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.7.1</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-08-16T20:46:51.16</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">38</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.7.1</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.7.1</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-08-16T20:46:51.16</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>EFDruS4+hURxHbMsV2ujHy4nWPMb2JX23eoUYq6MljBGs2e+rWTIx0tSjWl32n0kK0MnqNk0bDtPGAsLZDHrjA==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2629</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs/?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Waiting</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/eabb28ff4ae07343544fffb953e71aa8</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-08-16T21:29:40.673</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-08-16T21:19:48.847</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-08-26T06:22:40.813</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-08-26T06:22:40.813</d:PackageApprovedDate>
+      <d:PackageReviewer>gep13</d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">false</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Unknown</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime" m:null="true"></d:DownloadCacheDate>
+      <d:DownloadCache></d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-08-16T21:39:51.153</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.8')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-16T07:20:11Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.8')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.8')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.8" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.8</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2025-02-16T15:24:54.367</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">61</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.8</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.8</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2025-02-16T15:24:54.367</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>1WkkCRct0QhPu08w/iQgPsO82cJQghQ4mNj9gh4hXVcbfy4/v1Pb7xWoGprDlDWbcyvorBvapgbwUXXup3lROA==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2616</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/4f8686e2c764ae080f7fa4f15ded1af3</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2025-02-16T22:54:33.167</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2025-02-16T15:59:32.6</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2025-02-17T02:28:23.807</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2025-02-17T02:28:23.807</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2025-02-17T03:28:59.903</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.8/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^B936AA6CF15EA36F1BF0B51D243FBB657563F8033E118D7A1E617100A5D42A7CB15671DBE729745EAD9B1BE2E0B25B2999C74A74FE8F1DFFD17060AC8E54CFE1|https://github.com/acme/widget/releases/download/v0.8.8/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^C3EC8720510E58A029487BB968DE45CE0E0EDB5C1560196121045C9327A5DACA7559DCA3FB484C858EB0C0B6E16E731AD516290FC2FE735EE685FF8ED5B2FA8F</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2025-02-17T02:28:23.807</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.7.3')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-15T00:35:01Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.7.3')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.7.3')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.7.3" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.7.3</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-09-16T14:52:00.41</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">37</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.7.3</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.7.3</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-09-16T14:52:00.41</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>4S/LWQDm5dTzBEYm/Q6Y4DlXl/wenQfXjRMq8T9y5kSjc2NWY43yASL5YwSrCUS8KoypnbMOeIZAJ5uXfJmWVQ==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2626</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs/?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/c17c76683874131959bbec5db99c7c12</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-09-16T15:34:34.347</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-09-16T15:27:14.71</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-09-16T15:54:13.81</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-09-16T15:54:13.81</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-09-16T16:57:19.353</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.7.3/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^E1C33EB2D45C25B3D68F5572A3A15DDF1CC3C7D34BDE76CB6DB6962D51CC6125594485A6DEC39EE7CC2D6711D1848D8B06A9BBA99B8184624FD33E7C8E28E9B9|https://github.com/acme/widget/releases/download/v0.7.3/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^E6BEB1BDB1BB558476EF6B64A1E7B17F5799F5BDF52801967AE15E1EBFCF01ED070AE0846BBF632A964AD29C0A4CC4D4BE2071B1C2BD74EEFE5CCB161FFEEA09</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-09-16T15:54:13.81</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.0')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-15T00:04:54Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.0')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.0')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.0" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.0</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-09-29T16:24:31.45</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">52</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.0</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.0</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-09-29T16:24:31.45</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>7ZTTKCaRkmL5MGzZuymuDOowJJCAE4qx61cgNaaJayChmafs38B7eRdjAx+hY1MREt9GoJlN9whmg/tuWXFH8w==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2627</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/c63892ca1c3adafe68218f178179173c</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-09-29T17:11:09.69</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-09-29T16:58:38.547</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-09-29T17:23:08.853</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-09-29T17:23:08.853</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-09-29T18:26:47.04</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.0/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^468208AF8376D9052F9FBB92032D7B1B27BA8B86FE7FEA12132FB8061E434E3CDEFB5D3892569B2EE991D89E5A6ED10C086302EE3FCA57590BDF1E1D24108B80|https://github.com/acme/widget/releases/download/v0.8.0/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^1F20E004F6DEA34F93A80559CBC410F6FE140F640F90AB605133E0E0D4251ECDA74694DBED01CBF6A322D4D081B8575484ED0F50E27CB78CC551AABFFB6FE9F5</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-09-29T17:23:08.853</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.3')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-14T20:19:53Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.3')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.3')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.3" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.3</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-11-09T18:16:24.237</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">40</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.3</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.3</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-11-09T18:16:24.237</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>aevgCGixfVXOl8XKuyvlJdjN7yNgECHbKtJ8vUIVcEeRn1OQ6t3XJhhzfhrvLbJK22tmfMeNi5smoycArJsVXg==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2621</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/b39f57f238adf0c609829bf9d9c4ef15</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-11-09T19:09:39.247</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-11-09T18:49:47.64</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-11-09T19:24:43.493</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-11-09T19:24:43.493</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-11-09T20:28:43.647</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.3/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^456201F2E73401943CFB65D5C54B35A42DE27BB9F0C47ECFF54C87169472A01F0243D0D586064A18003133940D40687BCF2F090C8E1AB06384FD63980689221D|https://github.com/acme/widget/releases/download/v0.8.3/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^FD8703F2EA5A8E774DCFED706C2FE781C61AD1820869EE7EE53545073E6C2F30048662883FA8386F641F43B4200D73AC5042904A8710647826DE91A6C82E6FF5</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-11-09T19:24:43.493</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.6.1')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-14T04:34:59Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.6.1')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.6.1')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.6.1" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.6.1</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-07-07T22:43:12.7</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">58</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.6.1</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.6.1</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-07-07T22:43:12.7</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>dBc3ryVwPyLPG4/55UH6d3XGURBLA28LDeV2hRjJhB3WtDjhLuK5+ih+b/v0ZOFWifYw6NlX5ptWSQaayCOs3A==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2630</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs/?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Waiting</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/dbc24288a5f1cdeb09a070e73bdacae2</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-08-25T17:41:50.897</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-07-07T23:22:24.47</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-07-17T12:19:37.263</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-07-17T12:19:37.263</d:PackageApprovedDate>
+      <d:PackageReviewer>flcdrg</d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-07-17T13:24:30.05</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.6.1/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^0F3A656B232AA74BB144B44AF859791F3AF994F2AE3F5FF6EAA234F1130619BDA3CA4342250C76AF7F5E58623734733E79CD72EDC824D2B4D984912C478EF346|https://github.com/acme/widget/releases/download/v0.6.1/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^00C95A3DAA001EBAC670F3E18D930AB20D4F974E2306C3ACB6EDF4B30EFF0343E117B626763120FF99AA463B06A5053C6BFE2C01C7D79D98E886221CB7A45921</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-07-07T23:39:10.133</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.7.2')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-13T16:05:06Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.7.2')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.7.2')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.7.2" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.7.2</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-08-21T21:09:30.737</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">36</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.7.2</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.7.2</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-08-21T21:09:30.737</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>NT4m/9W5LrJZDoH7KuZ1fD295P55bndmm4nOf3lMR4H2i/TANmx5MWx9K0Y12NEjhZBhcskevj8O6wF8rKaR1A==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2625</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs/?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Waiting</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/7416844ef943198e1ebc3f0e2303d3dd</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-08-21T23:08:20.667</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-08-21T21:45:04.91</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-08-26T06:22:17.47</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-08-26T06:22:17.47</d:PackageApprovedDate>
+      <d:PackageReviewer>gep13</d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-08-26T07:25:54.597</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.7.2/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^0A35DBCD44FA646C7098B0334D6964272358EB9243AE1F97B7825791341D857D27144CAACC567B4C65D638A243D7737A6B5916FCB7EEEC71ACA0CBC6A7C2C3C9|https://github.com/acme/widget/releases/download/v0.7.2/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^1FDB64264E5A8AC4EE333721E8088A238DF0F73BB2DB4D28E4D34C025B9324CA0993C7331F7261733EF18AC807EE0A18845BDAC6C4E8CE8DBC26B88F5DCD3720</d:DownloadCache>
+      <d:PackageScanStatus>NotFlagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-08-22T00:13:47.11</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>None</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <entry>
+    <id>https://community.chocolatey.org/api/v2/Packages(Id='widget',Version='0.8.4')</id>
+    <title type="text">widget</title>
+    <summary type="text">Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</summary>
+    <updated>2025-09-10T15:35:09Z</updated>
+    <author>
+      <name>Acme</name>
+    </author>
+    <link rel="edit-media" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.4')/$value" />
+    <link rel="edit" title="V2FeedPackage" href="Packages(Id='widget',Version='0.8.4')" />
+    <category term="CCR.Website.V2FeedPackage" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+    <content type="application/zip" src="https://community.chocolatey.org/api/v2/package/widget/0.8.4" />
+    <m:properties xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">
+      <d:Version>0.8.4</d:Version>
+      <d:Title>widget</d:Title>
+      <d:Description>Widget is an open-source project designed to help you scan your APIs for common security vulnerabilities and weaknesses.</d:Description>
+      <d:Tags>security vulnerability developer</d:Tags>
+      <d:Copyright></d:Copyright>
+      <d:Created m:type="Edm.DateTime">2024-12-01T22:49:32.91</d:Created>
+      <d:Dependencies></d:Dependencies>
+      <d:DownloadCount m:type="Edm.Int32">670</d:DownloadCount>
+      <d:VersionDownloadCount m:type="Edm.Int32">31</d:VersionDownloadCount>
+      <d:GalleryDetailsUrl>https://community.chocolatey.org/packages/widget/0.8.4</d:GalleryDetailsUrl>
+      <d:ReportAbuseUrl>https://community.chocolatey.org/package/ReportAbuse/widget/0.8.4</d:ReportAbuseUrl>
+      <d:IconUrl>https://acme.example/icons/widget.png</d:IconUrl>
+      <d:IsLatestVersion m:type="Edm.Boolean">false</d:IsLatestVersion>
+      <d:IsAbsoluteLatestVersion m:type="Edm.Boolean">false</d:IsAbsoluteLatestVersion>
+      <d:IsPrerelease m:type="Edm.Boolean">false</d:IsPrerelease>
+      <d:Language></d:Language>
+      <d:Published m:type="Edm.DateTime">2024-12-01T22:49:32.91</d:Published>
+      <d:LicenseUrl>https://github.com/acme/widget/blob/main/LICENSE</d:LicenseUrl>
+      <d:RequireLicenseAcceptance m:type="Edm.Boolean">false</d:RequireLicenseAcceptance>
+      <d:PackageHash>SUtsT6HRuHJQd5RWjE8O6oQHfVNixANps2+YVduXelONON2B/pki+y+Vv8gtpImDkrcfYiqawlttLMwxtoduHg==</d:PackageHash>
+      <d:PackageHashAlgorithm>SHA512</d:PackageHashAlgorithm>
+      <d:PackageSize m:type="Edm.Int64">2622</d:PackageSize>
+      <d:ProjectUrl>https://widget.acme.example/?utm_source=chocolatey</d:ProjectUrl>
+      <d:ReleaseNotes></d:ReleaseNotes>
+      <d:ProjectSourceUrl>https://github.com/acme/widget</d:ProjectSourceUrl>
+      <d:PackageSourceUrl></d:PackageSourceUrl>
+      <d:DocsUrl>https://widget.acme.example/docs?utm_source=chocolatey</d:DocsUrl>
+      <d:MailingListUrl></d:MailingListUrl>
+      <d:BugTrackerUrl>https://github.com/acme/widget/issues</d:BugTrackerUrl>
+      <d:IsApproved m:type="Edm.Boolean">true</d:IsApproved>
+      <d:PackageStatus>Approved</d:PackageStatus>
+      <d:PackageSubmittedStatus>Ready</d:PackageSubmittedStatus>
+      <d:PackageTestResultUrl>https://gist.github.com/choco-bot/26e704a909cc78f8a92bb7f9fef18ea2</d:PackageTestResultUrl>
+      <d:PackageTestResultStatus>Passing</d:PackageTestResultStatus>
+      <d:PackageTestResultStatusDate m:type="Edm.DateTime">2024-12-01T23:34:03.12</d:PackageTestResultStatusDate>
+      <d:PackageValidationResultStatus>Passing</d:PackageValidationResultStatus>
+      <d:PackageValidationResultDate m:type="Edm.DateTime">2024-12-01T23:20:35.593</d:PackageValidationResultDate>
+      <d:PackageCleanupResultDate m:type="Edm.DateTime" m:null="true"></d:PackageCleanupResultDate>
+      <d:PackageReviewedDate m:type="Edm.DateTime">2024-12-01T23:43:12.093</d:PackageReviewedDate>
+      <d:PackageApprovedDate m:type="Edm.DateTime">2024-12-01T23:43:12.093</d:PackageApprovedDate>
+      <d:PackageReviewer></d:PackageReviewer>
+      <d:IsDownloadCacheAvailable m:type="Edm.Boolean">true</d:IsDownloadCacheAvailable>
+      <d:DownloadCacheStatus>Available</d:DownloadCacheStatus>
+      <d:DownloadCacheDate m:type="Edm.DateTime">2024-12-02T00:44:59.973</d:DownloadCacheDate>
+      <d:DownloadCache>https://github.com/acme/widget/releases/download/v0.8.4/widget_Windows_x86_64.zip^x64/widget_Windows_x86_64.zip^F402451908D531A15F55213DE9450DD44EDA0ACAA33ADDE3A951291E98A8F719E1EA3554B0B023EDA382DB1EE70536B4C615EF561C926DD41CD46B1F4BA8C834|https://github.com/acme/widget/releases/download/v0.8.4/widget_Windows_i386.zip^x86/widget_Windows_i386.zip^5D6B97DCF488A0F6916A002E209EDABFD2B0636BF0A572EF0274614FE2E4DB795C464EE69785D4A0DDC7000CA5D9B672FC4F4EF8347E83E8915D4E99707BC93A</d:DownloadCache>
+      <d:PackageScanStatus>Flagged</d:PackageScanStatus>
+      <d:PackageScanResultDate m:type="Edm.DateTime">2024-12-01T23:43:12.093</d:PackageScanResultDate>
+      <d:PackageScanFlagResult>Note</d:PackageScanFlagResult>
+    </m:properties>
+  </entry>
+  <link rel="next" href="https://community.chocolatey.org/api/v2/FindPackagesById?id='widget'&amp;$skiptoken='1757518509807','0.8.4','widget'" />
+</feed>

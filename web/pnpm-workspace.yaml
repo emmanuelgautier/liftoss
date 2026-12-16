@@ -1,0 +1,6 @@
+# Supply-chain hygiene: only install package versions published at least a
+# week ago (gives the ecosystem time to catch compromised releases), and
+# never run dependency install scripts except for the ones listed.
+minimumReleaseAge: 10080
+onlyBuiltDependencies:
+  - esbuild

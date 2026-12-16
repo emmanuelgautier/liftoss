@@ -1,0 +1,10 @@
+{
+  "name": "widget",
+  "namespace": "acme",
+  "description": "API Security Vulnerability Scanner designed to help you secure your APIs.",
+  "full_description": "# Widget: An API Security Vulnerability Scanner\n\nWidget is an Open-Source DAST designed to help you scan your APIs for common security vulnerabilities and weaknesses.\n\nBy using this tool, you can detect that some API potential vulnerabilities and fix security issues.\n\n![Demo](https://raw.githubuse",
+  "pull_count": 16301,
+  "star_count": 1,
+  "last_updated": "2026-08-30T09:29:51.024902Z",
+  "is_private": false
+}

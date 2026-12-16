@@ -1,0 +1,137 @@
+[
+  {
+    "name": ".cobra.yaml",
+    "path": ".cobra.yaml",
+    "type": "file"
+  },
+  {
+    "name": ".docker",
+    "path": ".docker",
+    "type": "dir"
+  },
+  {
+    "name": ".github",
+    "path": ".github",
+    "type": "dir"
+  },
+  {
+    "name": ".gitignore",
+    "path": ".gitignore",
+    "type": "file"
+  },
+  {
+    "name": ".golangci.yml",
+    "path": ".golangci.yml",
+    "type": "file"
+  },
+  {
+    "name": ".goreleaser.yaml",
+    "path": ".goreleaser.yaml",
+    "type": "file"
+  },
+  {
+    "name": ".vscode",
+    "path": ".vscode",
+    "type": "dir"
+  },
+  {
+    "name": ".whitesource",
+    "path": ".whitesource",
+    "type": "file"
+  },
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "type": "file"
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "type": "file"
+  },
+  {
+    "name": "cmd",
+    "path": "cmd",
+    "type": "dir"
+  },
+  {
+    "name": "demo.cast",
+    "path": "demo.cast",
+    "type": "file"
+  },
+  {
+    "name": "demo.gif",
+    "path": "demo.gif",
+    "type": "file"
+  },
+  {
+    "name": "docs",
+    "path": "docs",
+    "type": "dir"
+  },
+  {
+    "name": "go.mod",
+    "path": "go.mod",
+    "type": "file"
+  },
+  {
+    "name": "go.sum",
+    "path": "go.sum",
+    "type": "file"
+  },
+  {
+    "name": "internal",
+    "path": "internal",
+    "type": "dir"
+  },
+  {
+    "name": "logo-text-art.txt",
+    "path": "logo-text-art.txt",
+    "type": "file"
+  },
+  {
+    "name": "logo.png",
+    "path": "logo.png",
+    "type": "file"
+  },
+  {
+    "name": "main.go",
+    "path": "main.go",
+    "type": "file"
+  },
+  {
+    "name": "openapi",
+    "path": "openapi",
+    "type": "dir"
+  },
+  {
+    "name": "renovate.json",
+    "path": "renovate.json",
+    "type": "file"
+  },
+  {
+    "name": "scan",
+    "path": "scan",
+    "type": "dir"
+  },
+  {
+    "name": "scenario",
+    "path": "scenario",
+    "type": "dir"
+  },
+  {
+    "name": "seclist",
+    "path": "seclist",
+    "type": "dir"
+  },
+  {
+    "name": "test",
+    "path": "test",
+    "type": "dir"
+  },
+  {
+    "name": "widget.rb",
+    "path": "widget.rb",
+    "type": "file"
+  }
+]

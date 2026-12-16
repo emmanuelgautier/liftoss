@@ -1,0 +1,6 @@
+version: 1
+distributions:
+  - registry: homebrew
+    name: acme/tap/widget
+ignore:
+  - "npm:@acme/widget-internal"

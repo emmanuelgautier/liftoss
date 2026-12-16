@@ -1,0 +1,1 @@
+{"servers":[{"qualifiedName":"acme/other","useCount":3,"verified":false},{"qualifiedName":"acme/widget","homepage":"https://widget.example.com","verified":true,"useCount":1234,"inactive":false}],"pagination":{"currentPage":1,"pageSize":50,"totalPages":1,"totalCount":2}}

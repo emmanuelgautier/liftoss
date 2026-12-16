@@ -1,0 +1,64 @@
+{
+  "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/page/1.3.0/2.0.0-beta.1.json",
+  "@type": "catalog:CatalogPage",
+  "count": 3,
+  "lower": "1.3.0",
+  "upper": "2.0.0-beta.1",
+  "parent": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/index.json",
+  "items": [
+    {
+      "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/2.0.0-beta.1.json",
+      "@type": "Package",
+      "catalogEntry": {
+        "@type": "PackageDetails",
+        "id": "Acme.Widget",
+        "version": "2.0.0-beta.1",
+        "published": "2026-11-20T10:00:00.000+00:00",
+        "listed": true,
+        "licenseExpression": "MIT",
+        "projectUrl": "https://github.com/acme/widget",
+        "tags": [
+          "widget",
+          "acme"
+        ],
+        "dependencyGroups": []
+      }
+    },
+    {
+      "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/1.3.0.json",
+      "@type": "Package",
+      "catalogEntry": {
+        "@type": "PackageDetails",
+        "id": "Acme.Widget",
+        "version": "1.3.0",
+        "published": "2026-10-01T08:30:00.000+00:00",
+        "listed": true,
+        "licenseExpression": "MIT",
+        "projectUrl": "https://github.com/acme/widget",
+        "tags": [
+          "widget",
+          "acme"
+        ],
+        "dependencyGroups": []
+      }
+    },
+    {
+      "@id": "https://api.nuget.org/v3/registration5-gz-semver2/acme.widget/1.4.0.json",
+      "@type": "Package",
+      "catalogEntry": {
+        "@type": "PackageDetails",
+        "id": "Acme.Widget",
+        "version": "1.4.0",
+        "published": "1900-01-01T00:00:00+00:00",
+        "listed": false,
+        "licenseExpression": "MIT",
+        "projectUrl": "https://github.com/acme/widget",
+        "tags": [
+          "widget",
+          "acme"
+        ],
+        "dependencyGroups": []
+      }
+    }
+  ]
+}

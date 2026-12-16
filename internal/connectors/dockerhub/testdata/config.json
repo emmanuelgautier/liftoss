@@ -1,0 +1,1 @@
+{"architecture":"amd64","os":"linux","created":"2026-10-30T09:12:44Z","config":{"Labels":{"org.opencontainers.image.source":"https://github.com/acme/widget","org.opencontainers.image.licenses":"MIT","org.opencontainers.image.version":"v0.10.0"}}}

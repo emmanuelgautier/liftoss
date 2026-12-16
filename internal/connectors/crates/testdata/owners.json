@@ -1,0 +1,1 @@
+{"users":[{"id":1,"login":"zed","kind":"user","name":"Zed"},{"id":2,"login":"alice","kind":"user","name":"Alice"},{"id":3,"login":"github:acme:maintainers","kind":"team","name":"maintainers"}]}

@@ -1,0 +1,16 @@
+# Used by GoReleaser only: copies the prebuilt binary (the web app is
+# already embedded; see the `before` hooks in .goreleaser.yaml). For local
+# builds use .docker/Dockerfile-build.
+
+FROM gcr.io/distroless/static-debian13:nonroot
+WORKDIR /app
+
+ARG TARGETOS
+ARG TARGETARCH
+ARG TARGETVARIANT
+
+COPY --chown=nonroot:nonroot ${TARGETOS}/${TARGETARCH}${TARGETVARIANT:+/$TARGETVARIANT}/liftoss ./
+COPY --chown=nonroot:nonroot openapi/ ./openapi/
+COPY --chown=nonroot:nonroot schema/ ./schema/
+USER nonroot:nonroot
+ENTRYPOINT ["/app/liftoss"]

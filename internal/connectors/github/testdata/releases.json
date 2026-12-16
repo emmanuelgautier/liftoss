@@ -1,0 +1,3386 @@
+[
+  {
+    "tag_name": "v0.10.0",
+    "name": "v0.10.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.10.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-08-30T09:21:26Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 24
+      },
+      {
+        "name": "checksums.txt.sigstore.json",
+        "download_count": 13
+      },
+      {
+        "name": "widget-0.10.0-1-aarch64.pkg.tar.zst",
+        "download_count": 18
+      },
+      {
+        "name": "widget-0.10.0-1-armv7h.pkg.tar.zst",
+        "download_count": 16
+      },
+      {
+        "name": "widget-0.10.0-1-i686.pkg.tar.zst",
+        "download_count": 15
+      },
+      {
+        "name": "widget-0.10.0-1-x86_64.pkg.tar.zst",
+        "download_count": 20
+      },
+      {
+        "name": "widget-0.10.0-1.aarch64.rpm",
+        "download_count": 18
+      },
+      {
+        "name": "widget-0.10.0-1.armv7hl.rpm",
+        "download_count": 17
+      },
+      {
+        "name": "widget-0.10.0-1.i386.rpm",
+        "download_count": 18
+      },
+      {
+        "name": "widget-0.10.0-1.x86_64.rpm",
+        "download_count": 25
+      },
+      {
+        "name": "widget-0.10.0.tar.gz",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.10.0_aarch64.apk",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.10.0_amd64.deb",
+        "download_count": 49
+      },
+      {
+        "name": "widget_0.10.0_arm64.deb",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.10.0_armhf.deb",
+        "download_count": 13
+      },
+      {
+        "name": "widget_0.10.0_armv7.apk",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.10.0_i386.deb",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.10.0_x86.apk",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.10.0_x86_64.apk",
+        "download_count": 14
+      },
+      {
+        "name": "widget_Darwin_all.tar.gz",
+        "download_count": 25
+      },
+      {
+        "name": "widget_Darwin_all.tar.gz.sbom.json",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 18
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Linux_armv7.tar.gz",
+        "download_count": 15
+      },
+      {
+        "name": "widget_Linux_armv7.tar.gz.sbom.json",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 15
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 326
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 49
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 108
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 12
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.9.0",
+    "name": "v0.9.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.9.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-04-14T22:43:38Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 27
+      },
+      {
+        "name": "checksums.txt.sigstore.json",
+        "download_count": 18
+      },
+      {
+        "name": "widget-0.9.0-1-aarch64.pkg.tar.zst",
+        "download_count": 30
+      },
+      {
+        "name": "widget-0.9.0-1-armv7h.pkg.tar.zst",
+        "download_count": 23
+      },
+      {
+        "name": "widget-0.9.0-1-i686.pkg.tar.zst",
+        "download_count": 24
+      },
+      {
+        "name": "widget-0.9.0-1-x86_64.pkg.tar.zst",
+        "download_count": 48
+      },
+      {
+        "name": "widget-0.9.0-1.aarch64.rpm",
+        "download_count": 23
+      },
+      {
+        "name": "widget-0.9.0-1.armv7hl.rpm",
+        "download_count": 21
+      },
+      {
+        "name": "widget-0.9.0-1.i386.rpm",
+        "download_count": 22
+      },
+      {
+        "name": "widget-0.9.0-1.x86_64.rpm",
+        "download_count": 42
+      },
+      {
+        "name": "widget-0.9.0.tar.gz",
+        "download_count": 21
+      },
+      {
+        "name": "widget_0.9.0_aarch64.apk",
+        "download_count": 25
+      },
+      {
+        "name": "widget_0.9.0_amd64.deb",
+        "download_count": 146
+      },
+      {
+        "name": "widget_0.9.0_arm64.deb",
+        "download_count": 29
+      },
+      {
+        "name": "widget_0.9.0_armhf.deb",
+        "download_count": 20
+      },
+      {
+        "name": "widget_0.9.0_armv7.apk",
+        "download_count": 23
+      },
+      {
+        "name": "widget_0.9.0_i386.deb",
+        "download_count": 23
+      },
+      {
+        "name": "widget_0.9.0_x86.apk",
+        "download_count": 22
+      },
+      {
+        "name": "widget_0.9.0_x86_64.apk",
+        "download_count": 21
+      },
+      {
+        "name": "widget_Darwin_all.tar.gz",
+        "download_count": 24
+      },
+      {
+        "name": "widget_Darwin_all.tar.gz.sbom.json",
+        "download_count": 16
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 29
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Linux_armv7.tar.gz",
+        "download_count": 23
+      },
+      {
+        "name": "widget_Linux_armv7.tar.gz.sbom.json",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 23
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 402
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 91
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 15
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 179
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 16
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.10",
+    "name": "v0.8.10",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.10",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2025-12-07T16:59:57Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 21
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 16
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 7
+      },
+      {
+        "name": "widget-0.8.10.tar.gz",
+        "download_count": 25
+      },
+      {
+        "name": "widget_0.8.10_linux_386.apk",
+        "download_count": 16
+      },
+      {
+        "name": "widget_0.8.10_linux_386.deb",
+        "download_count": 70
+      },
+      {
+        "name": "widget_0.8.10_linux_386.pkg.tar.zst",
+        "download_count": 21
+      },
+      {
+        "name": "widget_0.8.10_linux_386.rpm",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.8.10_linux_amd64.apk",
+        "download_count": 16
+      },
+      {
+        "name": "widget_0.8.10_linux_amd64.deb",
+        "download_count": 273
+      },
+      {
+        "name": "widget_0.8.10_linux_amd64.pkg.tar.zst",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.10_linux_amd64.rpm",
+        "download_count": 35
+      },
+      {
+        "name": "widget_0.8.10_linux_arm64.apk",
+        "download_count": 13
+      },
+      {
+        "name": "widget_0.8.10_linux_arm64.deb",
+        "download_count": 17
+      },
+      {
+        "name": "widget_0.8.10_linux_arm64.pkg.tar.zst",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.10_linux_arm64.rpm",
+        "download_count": 13
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 178
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 24
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 435
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 143
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 226
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 6
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.9",
+    "name": "v0.8.9",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.9",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2025-04-06T11:00:46Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 17
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 11
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 5
+      },
+      {
+        "name": "widget-0.8.9.tar.gz",
+        "download_count": 45
+      },
+      {
+        "name": "widget_0.8.9_linux_386.apk",
+        "download_count": 27
+      },
+      {
+        "name": "widget_0.8.9_linux_386.deb",
+        "download_count": 161
+      },
+      {
+        "name": "widget_0.8.9_linux_386.pkg.tar.zst",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.9_linux_386.rpm",
+        "download_count": 23
+      },
+      {
+        "name": "widget_0.8.9_linux_amd64.apk",
+        "download_count": 46
+      },
+      {
+        "name": "widget_0.8.9_linux_amd64.deb",
+        "download_count": 1178
+      },
+      {
+        "name": "widget_0.8.9_linux_amd64.pkg.tar.zst",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.9_linux_amd64.rpm",
+        "download_count": 63
+      },
+      {
+        "name": "widget_0.8.9_linux_arm64.apk",
+        "download_count": 17
+      },
+      {
+        "name": "widget_0.8.9_linux_arm64.deb",
+        "download_count": 37
+      },
+      {
+        "name": "widget_0.8.9_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.9_linux_arm64.rpm",
+        "download_count": 10
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 191
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 32
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 10
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 155
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 20
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 336
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 519
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 8
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.8",
+    "name": "v0.8.8",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.8",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2025-02-16T15:16:31Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 6
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 3
+      },
+      {
+        "name": "widget-0.8.8.tar.gz",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.8.8_linux_386.apk",
+        "download_count": 22
+      },
+      {
+        "name": "widget_0.8.8_linux_386.deb",
+        "download_count": 45
+      },
+      {
+        "name": "widget_0.8.8_linux_386.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.8.8_linux_386.rpm",
+        "download_count": 19
+      },
+      {
+        "name": "widget_0.8.8_linux_amd64.apk",
+        "download_count": 23
+      },
+      {
+        "name": "widget_0.8.8_linux_amd64.deb",
+        "download_count": 160
+      },
+      {
+        "name": "widget_0.8.8_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.8_linux_amd64.rpm",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.8.8_linux_arm64.apk",
+        "download_count": 22
+      },
+      {
+        "name": "widget_0.8.8_linux_arm64.deb",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.8.8_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.8_linux_arm64.rpm",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 56
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 18
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 22
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 98
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 145
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 4
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.7",
+    "name": "v0.8.7",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.7",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2025-01-18T16:22:20Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 7
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 4
+      },
+      {
+        "name": "widget-0.8.7.tar.gz",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.7_linux_386.apk",
+        "download_count": 35
+      },
+      {
+        "name": "widget_0.8.7_linux_386.deb",
+        "download_count": 24
+      },
+      {
+        "name": "widget_0.8.7_linux_386.pkg.tar.zst",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.7_linux_386.rpm",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.8.7_linux_amd64.apk",
+        "download_count": 20
+      },
+      {
+        "name": "widget_0.8.7_linux_amd64.deb",
+        "download_count": 647
+      },
+      {
+        "name": "widget_0.8.7_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.7_linux_amd64.rpm",
+        "download_count": 24
+      },
+      {
+        "name": "widget_0.8.7_linux_arm64.apk",
+        "download_count": 18
+      },
+      {
+        "name": "widget_0.8.7_linux_arm64.deb",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.7_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.7_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 25
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 16
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 29
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 52
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 78
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 2
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.6",
+    "name": "v0.8.6",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.6",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-12-22T11:41:01Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 6
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 9
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 3
+      },
+      {
+        "name": "widget-0.8.6.tar.gz",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.8.6_linux_386.apk",
+        "download_count": 20
+      },
+      {
+        "name": "widget_0.8.6_linux_386.deb",
+        "download_count": 18
+      },
+      {
+        "name": "widget_0.8.6_linux_386.pkg.tar.zst",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.6_linux_386.rpm",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.6_linux_amd64.apk",
+        "download_count": 19
+      },
+      {
+        "name": "widget_0.8.6_linux_amd64.deb",
+        "download_count": 41
+      },
+      {
+        "name": "widget_0.8.6_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.8.6_linux_amd64.rpm",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.8.6_linux_arm64.apk",
+        "download_count": 16
+      },
+      {
+        "name": "widget_0.8.6_linux_arm64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.8.6_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.6_linux_arm64.rpm",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 21
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 12
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 25
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 37
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 52
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 2
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.5",
+    "name": "v0.8.5",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.5",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-12-15T17:07:59Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 8
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 3
+      },
+      {
+        "name": "widget-0.8.5.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.5_linux_386.apk",
+        "download_count": 13
+      },
+      {
+        "name": "widget_0.8.5_linux_386.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.5_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.5_linux_386.rpm",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.5_linux_amd64.apk",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.8.5_linux_amd64.deb",
+        "download_count": 18
+      },
+      {
+        "name": "widget_0.8.5_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.8.5_linux_amd64.rpm",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.8.5_linux_arm64.apk",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.8.5_linux_arm64.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.5_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.5_linux_arm64.rpm",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 10
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 30
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 31
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 2
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.4",
+    "name": "v0.8.4",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.4",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-12-01T22:42:36Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 8
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 3
+      },
+      {
+        "name": "widget-0.8.4.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.4_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.4_linux_386.deb",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.8.4_linux_386.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.4_linux_386.rpm",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.8.4_linux_amd64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.8.4_linux_amd64.deb",
+        "download_count": 26
+      },
+      {
+        "name": "widget_0.8.4_linux_amd64.pkg.tar.zst",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.8.4_linux_amd64.rpm",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.8.4_linux_arm64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.4_linux_arm64.deb",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.4_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.4_linux_arm64.rpm",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 20
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 46
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 64
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 2
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.3",
+    "name": "v0.8.3",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-11-09T18:09:36Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 6
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 4
+      },
+      {
+        "name": "widget-0.8.3.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.3_linux_386.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.3_linux_386.deb",
+        "download_count": 20
+      },
+      {
+        "name": "widget_0.8.3_linux_386.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.3_linux_386.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.3_linux_amd64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.3_linux_amd64.deb",
+        "download_count": 40
+      },
+      {
+        "name": "widget_0.8.3_linux_amd64.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.3_linux_amd64.rpm",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.8.3_linux_arm64.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.3_linux_arm64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.3_linux_arm64.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.3_linux_arm64.rpm",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 24
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 3
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.2",
+    "name": "v0.8.2",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-10-17T13:59:35Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 6
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 3
+      },
+      {
+        "name": "widget-0.8.2.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.2_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.2_linux_386.deb",
+        "download_count": 22
+      },
+      {
+        "name": "widget_0.8.2_linux_386.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.2_linux_386.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.2_linux_amd64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.2_linux_amd64.deb",
+        "download_count": 56
+      },
+      {
+        "name": "widget_0.8.2_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.2_linux_amd64.rpm",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.8.2_linux_arm64.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.2_linux_arm64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.2_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.2_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 21
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 13
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 33
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 4
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.1",
+    "name": "v0.8.1",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-10-06T15:00:17Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 6
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 4
+      },
+      {
+        "name": "widget-0.8.1.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.1_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.1_linux_386.deb",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.8.1_linux_386.pkg.tar.zst",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.8.1_linux_386.rpm",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.8.1_linux_amd64.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.1_linux_amd64.deb",
+        "download_count": 19
+      },
+      {
+        "name": "widget_0.8.1_linux_amd64.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.1_linux_amd64.rpm",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.8.1_linux_arm64.apk",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.8.1_linux_arm64.deb",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.8.1_linux_arm64.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.1_linux_arm64.rpm",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 25
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 14
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 2
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.8.0",
+    "name": "v0.8.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.8.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-09-29T16:16:54Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 5
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 3
+      },
+      {
+        "name": "widget-0.8.0.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.8.0_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.8.0_linux_386.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.0_linux_386.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.0_linux_386.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.0_linux_amd64.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.0_linux_amd64.deb",
+        "download_count": 66
+      },
+      {
+        "name": "widget_0.8.0_linux_amd64.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.0_linux_amd64.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.8.0_linux_arm64.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.8.0_linux_arm64.deb",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.8.0_linux_arm64.pkg.tar.zst",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.8.0_linux_arm64.rpm",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 10
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 97
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 38
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 2
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 47
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 2
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.7.3",
+    "name": "v0.7.3",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.7.3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-09-16T14:43:56Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "checksums.txt.pem",
+        "download_count": 7
+      },
+      {
+        "name": "checksums.txt.sig",
+        "download_count": 4
+      },
+      {
+        "name": "widget-0.7.3.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.7.3_linux_386.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.7.3_linux_386.deb",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.7.3_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.3_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.7.3_linux_amd64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.7.3_linux_amd64.deb",
+        "download_count": 16
+      },
+      {
+        "name": "widget_0.7.3_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.3_linux_amd64.rpm",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.7.3_linux_arm64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.7.3_linux_arm64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.7.3_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.3_linux_arm64.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz.sbom.json",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Windows_i386.zip.sbom.json",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 14
+      },
+      {
+        "name": "widget_Windows_x86_64.zip.sbom.json",
+        "download_count": 4
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.7.2",
+    "name": "v0.7.2",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.7.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-08-21T21:03:17Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.7.2_linux_386.apk",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.7.2_linux_386.deb",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.7.2_linux_386.pkg.tar.zst",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.7.2_linux_386.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.2_linux_amd64.apk",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.7.2_linux_amd64.deb",
+        "download_count": 29
+      },
+      {
+        "name": "widget_0.7.2_linux_amd64.pkg.tar.zst",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.7.2_linux_amd64.rpm",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.7.2_linux_arm64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.7.2_linux_arm64.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.2_linux_arm64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.7.2_linux_arm64.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 23
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 23
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 28
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.7.1",
+    "name": "v0.7.1",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.7.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-08-16T20:41:20Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.7.1_linux_386.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.7.1_linux_386.deb",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.7.1_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.1_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.7.1_linux_amd64.apk",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.7.1_linux_amd64.deb",
+        "download_count": 20
+      },
+      {
+        "name": "widget_0.7.1_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.1_linux_amd64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.7.1_linux_arm64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.7.1_linux_arm64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.7.1_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.1_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 21
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 23
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.7.0",
+    "name": "v0.7.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.7.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-07-07T22:53:21Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.7.0_linux_386.apk",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.7.0_linux_386.deb",
+        "download_count": 13
+      },
+      {
+        "name": "widget_0.7.0_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.0_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.7.0_linux_amd64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.7.0_linux_amd64.deb",
+        "download_count": 25
+      },
+      {
+        "name": "widget_0.7.0_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.7.0_linux_amd64.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.0_linux_arm64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.7.0_linux_arm64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.7.0_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.7.0_linux_arm64.rpm",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 17
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 22
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.6.1",
+    "name": "v0.6.1",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.6.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-07-07T22:37:36Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.6.1_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.6.1_linux_386.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.6.1_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.6.1_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.6.1_linux_amd64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.6.1_linux_amd64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.6.1_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.6.1_linux_amd64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.6.1_linux_arm64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.6.1_linux_arm64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.6.1_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.6.1_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 21
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 24
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.6.0",
+    "name": "v0.6.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.6.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-05-07T22:21:27Z",
+    "assets": []
+  },
+  {
+    "tag_name": "v0.5.0",
+    "name": "v0.5.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.5.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-04-22T20:53:46Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.5.0_linux_386.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.5.0_linux_386.deb",
+        "download_count": 14
+      },
+      {
+        "name": "widget_0.5.0_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.5.0_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.5.0_linux_386.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.5.0_linux_amd64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.5.0_linux_amd64.deb",
+        "download_count": 96
+      },
+      {
+        "name": "widget_0.5.0_linux_amd64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.5.0_linux_amd64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.5.0_linux_amd64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.5.0_linux_arm64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.5.0_linux_arm64.deb",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.5.0_linux_arm64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.5.0_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.5.0_linux_arm64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 12
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 17
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.6",
+    "name": "v0.4.6",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.6",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-04-11T21:19:00Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.4.6_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.6_linux_386.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.6_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.6_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.6_linux_386.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.6_linux_amd64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.6_linux_amd64.deb",
+        "download_count": 8
+      },
+      {
+        "name": "widget_0.4.6_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.6_linux_amd64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.6_linux_amd64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.6_linux_arm64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.6_linux_arm64.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.6_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.6_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.6_linux_arm64.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 5
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.5",
+    "name": "v0.4.5",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.5",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-04-07T17:56:27Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.5_linux_386.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.5_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_386.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_amd64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.5_linux_amd64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.5_linux_amd64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_amd64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_arm64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.4.5_linux_arm64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_arm64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.5_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.5_linux_arm64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 10
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 11
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.4",
+    "name": "v0.4.4",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.4",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-04-02T14:02:01Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_0.4.4_linux_386.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.4_linux_386.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_386.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4_linux_386.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_386.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_amd64.apk",
+        "download_count": 10
+      },
+      {
+        "name": "widget_0.4.4_linux_amd64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4_linux_amd64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_amd64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_arm64.apk",
+        "download_count": 9
+      },
+      {
+        "name": "widget_0.4.4_linux_arm64.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_arm64.pkg.tar.zst",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4_linux_arm64.rpm",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4_linux_arm64.termux.deb",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 5
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.4-beta.2",
+    "name": "v0.4.4-beta.2",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.4-beta.2",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2024-03-28T11:32:35Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_386.apk",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_386.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_386.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_386.rpm",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_386.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_amd64.apk",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_amd64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_amd64.rpm",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_amd64.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_arm64.apk",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_arm64.deb",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_arm64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_arm64.rpm",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.4.4-beta.2_linux_arm64.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 6
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.4-beta.0",
+    "name": "v0.4.4-beta.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.4-beta.0",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2024-03-28T11:20:13Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_386.apk",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_386.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_386.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_386.rpm",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_386.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_amd64.apk",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_amd64.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_amd64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_amd64.rpm",
+        "download_count": 11
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_amd64.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_arm64.apk",
+        "download_count": 15
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_arm64.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_arm64.pkg.tar.zst",
+        "download_count": 7
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_arm64.rpm",
+        "download_count": 12
+      },
+      {
+        "name": "widget_0.4.4-beta.0_linux_arm64.termux.deb",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 6
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.3",
+    "name": "v0.4.3",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-03-25T23:02:42Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 6
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.2",
+    "name": "v0.4.2",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-03-22T13:28:46Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 10
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 11
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 6
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.1",
+    "name": "v0.4.1",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-03-11T23:12:52Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 60
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 6
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.4.0",
+    "name": "v0.4.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.4.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-03-06T22:40:24Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 15
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 7
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.3.1",
+    "name": "v0.3.1",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.3.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-02-28T19:12:46Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 50
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 7
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.3.0",
+    "name": "v0.3.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.3.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-02-12T22:24:07Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 14
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 7
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.2.2",
+    "name": "v0.2.2",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.2.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-01-21T10:06:45Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 3
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 5
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.2.1",
+    "name": "v0.2.1",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.2.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2024-01-21T10:01:29Z",
+    "assets": []
+  },
+  {
+    "tag_name": "v0.2.0",
+    "name": "v0.2.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.2.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2023-10-18T21:02:51Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 6
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 7
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 9
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 9
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.1.0",
+    "name": "v0.1.0",
+    "html_url": "https://github.com/acme/widget/releases/tag/v0.1.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2023-10-11T21:59:24Z",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "download_count": 4
+      },
+      {
+        "name": "widget_Darwin_arm64.tar.gz",
+        "download_count": 8
+      },
+      {
+        "name": "widget_Darwin_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_arm64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_i386.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Linux_x86_64.tar.gz",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_arm64.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_i386.zip",
+        "download_count": 5
+      },
+      {
+        "name": "widget_Windows_x86_64.zip",
+        "download_count": 5
+      }
+    ]
+  }
+]

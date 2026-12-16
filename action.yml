@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# GitHub Action: check .liftoss.yaml and compare it with the live listings
+# of every registry the repository publishes to (docs/github-action.md).
+#
+#   - uses: emmanuelgautier/liftoss@<commit SHA> # v0.x.y
+#     with:
+#       fail-on: warning
+name: liftoss listing check
+description: Checks .liftoss.yaml and compares descriptions, keywords, licenses and links across npm, PyPI, Docker Hub, crates.io and more.
+author: Emmanuel Gautier
+branding:
+  icon: check-square
+  color: blue
+
+inputs:
+  path:
+    description: Checkout directory or manifest file to lint.
+    default: "."
+  fail-on:
+    description: Lowest severity that fails the step (error, warning or info).
+    default: error
+  version:
+    description: liftoss release to use, e.g. v0.3.0, or "latest".
+    default: latest
+  offline:
+    description: Only validate .liftoss.yaml, without fetching registry listings.
+    default: "false"
+  verify-signature:
+    description: Verify the release's cosign signature before running it (needs cosign on the runner; installed when missing).
+    default: "true"
+  github-token:
+    description: Token used to read the repository and the GitHub API (read-only; the default workflow token is enough).
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install cosign
+      if: inputs.verify-signature == 'true'
+      uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+    - name: Download and verify liftoss
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        VERIFY: ${{ inputs.verify-signature }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        case "${RUNNER_OS}" in
+          Linux) os=Linux ;;
+          macOS) os=Darwin ;;
+          *) echo "::error::liftoss runs on Linux and macOS runners"; exit 1 ;;
+        esac
+        case "${RUNNER_ARCH}" in
+          X64) arch=x86_64 ;;
+          ARM64) arch=arm64 ;;
+          *) echo "::error::unsupported runner architecture ${RUNNER_ARCH}"; exit 1 ;;
+        esac
+        if [ "${VERSION}" = "latest" ]; then
+          base="https://github.com/emmanuelgautier/liftoss/releases/latest/download"
+        else
+          [[ "${VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "::error::version must look like v1.2.3"; exit 1; }
+          base="https://github.com/emmanuelgautier/liftoss/releases/download/${VERSION}"
+        fi
+        dir="${RUNNER_TEMP}/liftoss"
+        mkdir -p "${dir}"
+        cd "${dir}"
+        archive="liftoss_${os}_${arch}.tar.gz"
+        for f in "${archive}" checksums.txt checksums.txt.sigstore.json; do
+          curl -fsSL --retry 3 -o "${f}" "${base}/${f}"
+        done
+        if [ "${VERIFY}" = "true" ]; then
+          cosign verify-blob \
+            --bundle checksums.txt.sigstore.json \
+            --certificate-identity-regexp '^https://github.com/emmanuelgautier/liftoss/\.github/workflows/release\.yml@refs/tags/v' \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            checksums.txt
+        fi
+        if command -v sha256sum >/dev/null; then
+          sha256sum --ignore-missing -c checksums.txt
+        else
+          shasum -a 256 --ignore-missing -c checksums.txt
+        fi
+        tar -xzf "${archive}" liftoss
+        echo "${dir}" >> "${GITHUB_PATH}"
+
+    - name: Lint listings
+      shell: bash
+      env:
+        LINT_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        OFFLINE: ${{ inputs.offline }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        REPO: ${{ github.repository }}
+      run: |
+        set -euo pipefail
+        args=(lint "${LINT_PATH}" --format github --fail-on "${FAIL_ON}" --repo "https://github.com/${REPO}")
+        if [ "${OFFLINE}" = "true" ]; then args+=(--offline); fi
+        liftoss "${args[@]}"

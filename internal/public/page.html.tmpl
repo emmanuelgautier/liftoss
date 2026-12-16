@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{if .NotFound}}<title>Project not found · liftoss</title><meta name="robots" content="noindex">
+{{else}}<title>{{.Name}} · adoption across registries</title>
+<meta name="description" content="{{if .Description}}{{.Description}}{{else}}Downloads, installs and stars of {{.Name}} on every registry it ships through.{{end}}">
+{{end}}<style>
+:root{--bg:#fff;--fg:#14171a;--muted:#5b6670;--card:#f5f7f9;--line:#dde2e7;--accent:#2a78d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e8ecef;--muted:#9aa5ae;--card:#171d23;--line:#27303a;--accent:#6aa8f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem}
+h1{margin:0 0 .25rem;font-size:1.75rem}
+h2{font-size:1rem;margin:0 0 .5rem}
+a{color:var(--accent)}
+.muted{color:var(--muted);font-size:.875rem}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem;margin:1.5rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem}
+.big{font-size:1.6rem;font-weight:650;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.75rem}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.q{font-size:.75rem;color:var(--muted)}
+ul{margin:.5rem 0 0;padding-left:1.1rem}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+{{if .NotFound}}
+<h1>Project not found</h1>
+<p class="muted">This project does not exist or is not public.</p>
+{{else}}
+<h1>{{.Name}}</h1>
+{{if .Description}}<p>{{.Description}}</p>{{end}}
+<p class="muted"><a href="{{.RepoURL}}" rel="noopener">{{.RepoURL}}</a>{{if .Verified}} · ownership verified{{end}}</p>
+
+<section class="totals" aria-label="Totals">
+{{range .Totals}}<div class="card"><div class="muted">{{.Label}}</div>
+<div class="big">{{if .Value}}{{.Value}}{{else}}—{{end}}</div>
+{{if .Quality}}<div class="q">{{.Quality}}</div>{{end}}
+{{if .Note}}<div class="q">{{.Note}}</div>{{end}}</div>
+{{end}}</section>
+
+<section class="grid" aria-label="Channels">
+{{range .Cards}}<div class="card">
+<h2>{{if .URL}}<a href="{{.URL}}" rel="noopener">{{.Name}}</a>{{else}}{{.Name}}{{end}}{{if .Version}} <span class="muted">{{.Version}}</span>{{end}}</h2>
+<dl>{{range .Metrics}}<dt>{{.Label}}</dt><dd>{{if .Value}}{{.Value}}{{else}}—{{end}}{{if .Quality}} <span class="q">{{.Quality}}</span>{{end}}</dd>
+{{end}}</dl>
+{{if .Notes}}<ul class="q">{{range .Notes}}<li>{{.}}</li>{{end}}</ul>{{end}}
+</div>
+{{end}}</section>
+
+<footer class="muted">
+<p>Numbers come from each registry's public API. A dash means the registry publishes no figure; "estimated" and "partial" values are labelled. Nothing here is a sum of invented data.</p>
+{{range .Attribution}}<p>{{.}}</p>
+{{end}}<p>Generated {{day .Generated}} by <a href="https://github.com/emmanuelgautier/liftoss" rel="noopener">liftoss</a>.</p>
+</footer>
+{{end}}
+</main>
+</body>
+</html>
