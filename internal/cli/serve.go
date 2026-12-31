@@ -104,7 +104,7 @@ func runPublic(ctx context.Context) error {
 // newVerifier builds the authn verifier. Requests to the identity provider
 // go through httpx restricted to the issuer's host. Private addresses are
 // allowed there: the issuer is operator configuration, often an internal
-// service (e.g. Dex in docker compose), never user input.
+// service (e.g. the stub provider in docker compose), never user input.
 func newVerifier(c *config.Root, id *storage.Identity) *authn.Verifier {
 	cache := authn.NewCache(id, c.Auth.APIKeyCache)
 	issuer, err := url.Parse(c.Auth.OIDC.IssuerURL)

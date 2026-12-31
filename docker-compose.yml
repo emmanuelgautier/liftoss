@@ -1,141 +1,152 @@
-# Local stack: Postgres 17, a one-shot migration, and the three liftoss
-# processes (api, public, worker) as separate containers from one image,
-# matching the production architecture. The optional `dex` profile adds a
-# local OIDC provider (Dex) and a `demo` workspace owned by its test user.
+# Deployment stack: Postgres 17, a one-shot migration, the three liftoss
+# processes (api, public, worker) from the published image, and a reverse
+# proxy that is the single entry point.
 #
-#   docker compose --profile dex up --build
+# It publishes no host ports: route your TLS proxy to `proxy`, port 8080.
+#   /public/*   public: badges, public pages, telemetry (no authentication)
+#   the rest    api: web UI, REST API, MCP (authenticated)
 #
-# Then open http://localhost:8080 and sign in with admin@example.com /
-# password. See docs/running-locally.md.
-
-x-liftoss-env: &liftoss-env
-  LIFTOSS_LOG__FORMAT: text
-  LIFTOSS_STORAGE__DSN: postgres://liftoss:liftoss@postgres:5432/liftoss?sslmode=disable
-  # Dev-only master key. Generate your own with `liftoss secrets genkey`.
-  LIFTOSS_SECRETS__MASTER_KEY: ZGV2LW9ubHktbWFzdGVyLWtleS1jaGFuZ2UtbWUhISE=
-  LIFTOSS_AUTH__METHODS: api_key,oidc
-  LIFTOSS_AUTH__OIDC__ISSUER_URL: http://localhost:5556/dex
-  LIFTOSS_AUTH__OIDC__INTERNAL_ISSUER_URL: http://dex:5556/dex
-  # Dex cannot issue tokens for an API audience: its access tokens carry the
-  # client ID. With a production provider, use an API resource identifier.
-  LIFTOSS_AUTH__OIDC__AUDIENCE: liftoss-web
-  LIFTOSS_API__LISTEN_ADDR: 0.0.0.0:8080
-  LIFTOSS_API__BASE_URL: http://localhost:8080
-  LIFTOSS_API__PUBLIC_BASE_URL: http://localhost:8081
-  LIFTOSS_API__DEV_MODE: "true"
-  LIFTOSS_API__OPENAPI_SPEC_PATH: /app/openapi/openapi.yaml
-  LIFTOSS_API__WEB__OIDC_CLIENT_ID: liftoss-web
-  LIFTOSS_PUBLIC__LISTEN_ADDR: 0.0.0.0:8081
-  LIFTOSS_PUBLIC__BASE_URL: http://localhost:8081
-  # Project telemetry (docs/telemetry.md), off unless LIFTOSS_TELEMETRY=true.
-  LIFTOSS_PUBLIC__TELEMETRY__ENABLED: ${LIFTOSS_TELEMETRY:-false}
-  LIFTOSS_WORKER__HEALTH_ADDR: 0.0.0.0:8082
-  # Optional: a GitHub token with no permissions raises the rate limit.
-  LIFTOSS_COLLECTORS__GITHUB__TOKEN: ${GITHUB_TOKEN:-}
+# Configure it with environment variables, from your deployment platform or a
+# .env file next to this one. Required:
+#
+#   POSTGRES_PASSWORD             database password
+#   LIFTOSS_SECRETS__MASTER_KEY   `openssl rand -base64 32`, then keep it safe
+#   LIFTOSS_URL                   public address, without trailing slash,
+#                                 e.g. https://liftoss.example.com
+#
+# See docs/deployment.md. For local development use docker-compose.dev.yml.
+#
+# Required variables are written ${NAME:?} without a message on purpose: some
+# platforms take the message for the variable's initial value.
 
 x-liftoss: &liftoss
-  build:
-    context: .
-    dockerfile: .docker/Dockerfile-build
-  image: liftoss:local
-  environment: *liftoss-env
+  # The newest release, pulled on every `up`. Set LIFTOSS_VERSION to pin one.
+  image: ghcr.io/emmanuelgautier/liftoss:${LIFTOSS_VERSION:-latest}
+  pull_policy: always
   restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+# Each service gets only what it needs: the internet-facing one has no master
+# key, identity provider or registry token.
+x-database-env: &database-env
+  LIFTOSS_LOG__LEVEL: ${LIFTOSS_LOG__LEVEL:-info}
+  # The password stays out of the URL, so it needs no URL encoding.
+  LIFTOSS_STORAGE__DSN: postgres://liftoss@postgres:5432/liftoss?sslmode=disable
+  PGPASSWORD: ${POSTGRES_PASSWORD:?}
+
+# Shared by api and worker.
+x-app-env: &app-env
+  <<: *database-env
+  LIFTOSS_SECRETS__MASTER_KEY: ${LIFTOSS_SECRETS__MASTER_KEY:?}
+  LIFTOSS_API__BASE_URL: ${LIFTOSS_URL:?}
+  LIFTOSS_API__PUBLIC_BASE_URL: ${LIFTOSS_URL:?}/public
+  LIFTOSS_PUBLIC__BASE_URL: ${LIFTOSS_URL:?}/public
+  LIFTOSS_PUBLIC__TELEMETRY__ENABLED: ${LIFTOSS_PUBLIC__TELEMETRY__ENABLED:-false}
+  # Optional: a GitHub token with no permissions raises the rate limit.
+  LIFTOSS_COLLECTORS__GITHUB__TOKEN: ${LIFTOSS_COLLECTORS__GITHUB__TOKEN:-}
+  # Optional: email notifications stay off while the host is empty.
+  LIFTOSS_NOTIFICATIONS__SMTP__HOST: ${LIFTOSS_NOTIFICATIONS__SMTP__HOST:-}
+  LIFTOSS_NOTIFICATIONS__SMTP__PORT: ${LIFTOSS_NOTIFICATIONS__SMTP__PORT:-587}
+  LIFTOSS_NOTIFICATIONS__SMTP__SECURITY: ${LIFTOSS_NOTIFICATIONS__SMTP__SECURITY:-starttls}
+  LIFTOSS_NOTIFICATIONS__SMTP__USERNAME: ${LIFTOSS_NOTIFICATIONS__SMTP__USERNAME:-}
+  LIFTOSS_NOTIFICATIONS__SMTP__PASSWORD: ${LIFTOSS_NOTIFICATIONS__SMTP__PASSWORD:-}
+  LIFTOSS_NOTIFICATIONS__SMTP__FROM: ${LIFTOSS_NOTIFICATIONS__SMTP__FROM:-}
 
 services:
   postgres:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: liftoss
-      POSTGRES_PASSWORD: liftoss
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
       POSTGRES_DB: liftoss
-    ports:
-      - "127.0.0.1:5432:5432"
     volumes:
       - liftoss-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U liftoss"]
+      test: ["CMD-SHELL", "pg_isready -U liftoss -d liftoss"]
       interval: 5s
-      timeout: 5s
+      timeout: 3s
       retries: 10
 
   migrate:
     <<: *liftoss
-    command: ["migrate", "up"]
     restart: "no"
     depends_on:
       postgres:
         condition: service_healthy
+    command: ["migrate", "up"]
+    environment: *database-env
 
   api:
     <<: *liftoss
     command: ["serve", "api"]
-    ports:
-      - "127.0.0.1:8080:8080"
+    environment:
+      <<: *app-env
+      LIFTOSS_API__LISTEN_ADDR: 0.0.0.0:8080
+      # Sign-in with API keys only by default. For OIDC set
+      # LIFTOSS_AUTH__METHODS=api_key,oidc and the variables below.
+      LIFTOSS_AUTH__METHODS: ${LIFTOSS_AUTH__METHODS:-api_key}
+      LIFTOSS_AUTH__OIDC__ISSUER_URL: ${LIFTOSS_AUTH__OIDC__ISSUER_URL:-}
+      LIFTOSS_AUTH__OIDC__AUDIENCE: ${LIFTOSS_AUTH__OIDC__AUDIENCE:-}
+      LIFTOSS_AUTH__OIDC__INTROSPECTION__ENABLED: ${LIFTOSS_AUTH__OIDC__INTROSPECTION__ENABLED:-false}
+      LIFTOSS_AUTH__OIDC__INTROSPECTION__CLIENT_ID: ${LIFTOSS_AUTH__OIDC__INTROSPECTION__CLIENT_ID:-}
+      LIFTOSS_AUTH__OIDC__INTROSPECTION__CLIENT_SECRET: ${LIFTOSS_AUTH__OIDC__INTROSPECTION__CLIENT_SECRET:-}
+      LIFTOSS_API__WEB__OIDC_CLIENT_ID: ${LIFTOSS_API__WEB__OIDC_CLIENT_ID:-}
+      LIFTOSS_API__WEB__OIDC_RESOURCE: ${LIFTOSS_API__WEB__OIDC_RESOURCE:-}
     healthcheck:
       test: ["CMD", "/app/liftoss", "healthcheck", "api"]
       interval: 10s
       timeout: 5s
       retries: 3
-      start_period: 5s
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
 
   public:
     <<: *liftoss
     command: ["serve", "public"]
-    ports:
-      - "127.0.0.1:8081:8081"
+    environment:
+      <<: *database-env
+      LIFTOSS_PUBLIC__LISTEN_ADDR: 0.0.0.0:8081
+      LIFTOSS_PUBLIC__BASE_URL: ${LIFTOSS_URL:?}/public
+      LIFTOSS_PUBLIC__TELEMETRY__ENABLED: ${LIFTOSS_PUBLIC__TELEMETRY__ENABLED:-false}
+      # Proxies whose X-Forwarded-For is believed, for per-visitor rate
+      # limits. The default is the private ranges a proxy container uses.
+      LIFTOSS_PUBLIC__TRUSTED_PROXIES: ${LIFTOSS_PUBLIC__TRUSTED_PROXIES:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
     healthcheck:
       test: ["CMD", "/app/liftoss", "healthcheck", "public"]
       interval: 10s
       timeout: 5s
       retries: 3
-      start_period: 5s
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
 
   worker:
     <<: *liftoss
     command: ["worker"]
+    environment: *app-env
     healthcheck:
       test: ["CMD", "/app/liftoss", "healthcheck", "worker"]
       interval: 15s
       timeout: 5s
       retries: 3
-      start_period: 10s
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
 
-  # Local OIDC provider (development only): one static user,
-  # admin@example.com / password. See .docker/dex/config.yaml.
-  dex:
-    profiles: [dex]
-    image: ghcr.io/dexidp/dex:v2.46.1
-    command: ["dex", "serve", "/etc/dex/config.yaml"]
-    ports:
-      - "127.0.0.1:5556:5556"
-    volumes:
-      - ./.docker/dex/config.yaml:/etc/dex/config.yaml:ro
-
-  # Creates the `demo` workspace with the Dex test user as owner. Dex's subject
-  # is the base64 of the user ID and the `local` connector.
-  bootstrap:
-    <<: *liftoss
-    profiles: [dex]
-    restart: "no"
-    command:
-      - workspace
-      - create
-      - demo
-      - --name=Demo
-      - --if-not-exists
-      - --owner=CiQwOGE4Njg0Yi1kYjg4LTRiNzMtOTBhOS0zY2QxNjYxZjU0NjYSBWxvY2Fs
+  proxy:
+    build: ./.docker/proxy
+    # Rebuilt on every `up`, so a changed Caddyfile is picked up.
+    pull_policy: build
+    restart: unless-stopped
     depends_on:
-      migrate:
-        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+      public:
+        condition: service_healthy
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/proxy-health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
 
 volumes:
   liftoss-pgdata:

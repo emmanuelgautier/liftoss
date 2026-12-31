@@ -1,0 +1,23 @@
+# The single entry point of the deployment stack (docker-compose.yml).
+# `serve public` is mounted under /public, everything else is `serve api`.
+{
+	admin off
+	auto_https off
+	servers {
+		# A TLS proxy in front of this one: keep its X-Forwarded-For, so
+		# `serve public` can rate limit per visitor.
+		trusted_proxies static private_ranges
+	}
+}
+
+:8080 {
+	handle /proxy-health {
+		respond 200
+	}
+	handle_path /public/* {
+		reverse_proxy public:8081
+	}
+	handle {
+		reverse_proxy api:8080
+	}
+}

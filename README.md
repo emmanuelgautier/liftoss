@@ -85,11 +85,12 @@ You need Docker with Compose v2.
 ```sh
 git clone https://github.com/emmanuelgautier/liftoss
 cd liftoss
-docker compose --profile dex up --build
+docker compose -f docker-compose.dev.yml --profile oidc up --build
 ```
 
-Open <http://localhost:8080> and sign in with `admin@example.com` /
-`password` (a throwaway local [Dex](https://dexidp.io) provider). More in
+Open <http://localhost:8080>, choose to sign in, and enter `admin` with any
+password (a throwaway local
+[StubIdP](https://github.com/cerberauth/stubidp) provider). More in
 [running locally](docs/running-locally.md).
 
 ## Deploy it
@@ -104,19 +105,22 @@ from the same image and configuration file:
 | `liftoss serve public` | badges, public pages | internet-facing |
 | `liftoss worker` | collectors and scheduled jobs | internal |
 
-What you need: **PostgreSQL 17** and **any OIDC provider** (Keycloak,
-Zitadel, Authentik, Auth0, Dex…).
+With Docker Compose, [`docker-compose.yml`](docker-compose.yml) runs the
+published image with PostgreSQL behind a single reverse proxy: set three
+variables and put TLS in front. Follow the
+[deployment guide](docs/deployment.md).
+
+Without Compose, you need **PostgreSQL 17** and the binary or image:
 
 1. Copy [`config.example.yaml`](config.example.yaml) and fill it in. Every
    key is described in the [configuration reference](docs/configuration.md);
    any key can also be set with `LIFTOSS_*` environment variables.
 2. Run `liftoss migrate up`, then create a workspace and an API key with the
    `workspace` and `apikey` commands.
-3. Start the three processes. [`docker-compose.yml`](docker-compose.yml) is a
-   working reference for the wiring; [running locally](docs/running-locally.md)
-   explains each piece.
-4. Put a reverse proxy with TLS in front, and expose only `serve public` to
-   the internet.
+3. Start the three processes.
+
+Sign-in works with API keys or **any OIDC provider** (Keycloak, Zitadel,
+Authentik, Auth0, Dex…).
 
 Before you go live, read the [architecture](docs/architecture.md) (trust
 zones), [privacy notes](docs/privacy.md), the

@@ -29,6 +29,7 @@ web/*.tsbuildinfo
 
 # Local config / secrets
 /config.yaml
+docker-compose.override.yml
 *.local.yaml
 .env
 .env.*

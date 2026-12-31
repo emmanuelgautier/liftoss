@@ -10,7 +10,7 @@ on: [privacy.md](privacy.md).
 
 1. The operator enables the endpoints on `serve public`:
    `public.telemetry.enabled: true` (or `LIFTOSS_PUBLIC__TELEMETRY__ENABLED=true`;
-   with Docker Compose, `LIFTOSS_TELEMETRY=true docker compose up`).
+   with Docker Compose, `LIFTOSS_TELEMETRY=true docker compose -f docker-compose.dev.yml up`).
 2. A project owner turns telemetry on in the project's **Telemetry** tab.
    The project gets a random public telemetry ID (not its slug): every URL
    below contains it. **New telemetry ID** replaces it; URLs with the old ID
