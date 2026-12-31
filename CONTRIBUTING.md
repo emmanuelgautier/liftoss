@@ -29,11 +29,11 @@ Integration tests (`*_integration_test.go`) need Postgres and only run when
 `LIFTOSS_TEST_DSN` is set:
 
 ```sh
-docker compose up -d postgres
+docker compose -f docker-compose.dev.yml up -d postgres
 LIFTOSS_TEST_DSN=postgres://liftoss:liftoss@localhost:5432/liftoss?sslmode=disable go test -race ./...
 ```
 
-Full local stack: `docker compose --profile dex up --build`
+Full local stack: `docker compose -f docker-compose.dev.yml --profile oidc up --build`
 (see [docs/running-locally.md](docs/running-locally.md)).
 
 Web dev server with hot reload (proxies the API to `localhost:8080`):

@@ -14,8 +14,8 @@ before:
 snapshot:
   version_template: "{{ incpatch .Version }}-next"
 
-gomod:
-  proxy: true
+# No `gomod.proxy`: the module proxy only has what git tracks, so binaries
+# built from it would miss the web UI (web/dist).
 
 report_sizes: true
 
