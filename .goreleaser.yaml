@@ -35,6 +35,11 @@ builds:
       - amd64
       - arm64
     mod_timestamp: "{{ .CommitTimestamp }}"
+    hooks:
+      post:
+        # Fail the release if the binary lacks the web UI (the root element
+        # of web/index.html).
+        - cmd: grep -qF '<div id="root">' "{{ .Path }}"
     flags:
       - -trimpath
     ldflags:
