@@ -50,7 +50,7 @@ x-liftoss: &liftoss
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     environment:
       POSTGRES_USER: liftoss
       POSTGRES_PASSWORD: liftoss
@@ -120,7 +120,7 @@ services:
   # which becomes the token's `sub`, with any password.
   stubidp:
     profiles: [oidc]
-    image: ghcr.io/cerberauth/stubidp:v0.8.0
+    image: ghcr.io/cerberauth/stubidp:v0.8.0@sha256:fbd35245e91e96d2f75bad9b0b1f9e7ec61acfc0708f398ac10e057c93e09233
     environment:
       STUBIDP_ISSUER: http://localhost:8484
       STUBIDP_CLIENT_ID: liftoss-web

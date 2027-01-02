@@ -2,7 +2,7 @@
 # distroless image. docker-compose.yml runs every service from this one image
 # with a different `liftoss <command>`. Releases use Dockerfile-goreleaser.
 
-FROM node:24-alpine AS web
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS web
 WORKDIR /src/web
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable
@@ -12,7 +12,7 @@ COPY web/ ./
 COPY openapi/ /src/openapi/
 RUN pnpm build
 
-FROM golang:1.27-trixie AS builder
+FROM golang:1.27-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS builder
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -21,7 +21,7 @@ COPY --from=web /src/web/dist ./web/dist
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/liftoss ./cmd/liftoss
 
-FROM gcr.io/distroless/static-debian13:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 WORKDIR /app
 COPY --from=builder --chown=nonroot:nonroot /out/liftoss ./
 # Runtime-read files: the OpenAPI spec (served by `serve api` in dev mode)
